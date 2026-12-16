@@ -7,6 +7,7 @@ import { falha, mensagemDoBanco, type Resultado } from "@/lib/acao";
 import { usuarioDaAction } from "@/lib/auth";
 import { TAG_CATALOGO } from "@/lib/cotacao/fonte-supabase";
 import { slug } from "@/lib/slug";
+import { TIPOS_SERVICO, type TipoServico } from "@/lib/dominio";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
 // Toda alteração de configuração: confere admin, grava com o cliente do usuário (o RLS confere
@@ -106,7 +107,7 @@ export async function excluirBase(id: string): Promise<Resultado> {
 export async function salvarServico(args: { id?: string; nome: string; tipo: string }): Promise<Resultado> {
   const { erro, supabase } = await comoAdmin();
   if (!supabase) return falha(erro!);
-  const p = z.object({ id: z.string().optional(), nome, tipo: z.string().trim().min(2) }).safeParse(args);
+  const p = z.object({ id: z.string().optional(), nome, tipo: z.enum(TIPOS_SERVICO.map((t) => t.id) as [TipoServico, ...TipoServico[]], "Escolha o tipo do serviço") }).safeParse(args);
   if (!p.success) return falha(p.error.issues[0].message);
   const id = p.data.id ?? slug(p.data.nome);
   const { error } = p.data.id

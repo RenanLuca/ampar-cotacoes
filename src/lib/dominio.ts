@@ -76,3 +76,11 @@ export function formatarPlaca(placa: string | null | undefined): string {
 export function formatarNumero(numero: number | string, digitos = 6): string {
   return String(numero).padStart(digitos, "0");
 }
+
+/** Tipos de serviço usados nas composições dos planos (os mesmos do dados.json). */
+export const TIPOS_SERVICO = [
+  { id: "assistencia", nome: "Assistência" },
+  { id: "beneficio", nome: "Benefício" },
+] as const;
+export type TipoServico = (typeof TIPOS_SERVICO)[number]["id"];
+export const NOME_TIPO_SERVICO: Record<string, string> = Object.fromEntries(TIPOS_SERVICO.map((t) => [t.id, t.nome]));

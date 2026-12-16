@@ -10,29 +10,30 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useAcao } from "@/hooks/use-acao";
 import { normalizar } from "@/lib/cotacao/normalizar";
+import { NOME_TIPO_SERVICO, TIPOS_SERVICO } from "@/lib/dominio";
 
 type Servico = { id: string; nome: string; tipo: string; planos: number };
 
 export function EditorServicos({ servicos }: { servicos: Servico[] }) {
   const [busca, setBusca] = useState("");
   const [editando, setEditando] = useState<Servico | "novo" | null>(null);
-  const [form, setForm] = useState({ nome: "", tipo: "cobertura" });
+  const [form, setForm] = useState({ nome: "", tipo: "beneficio" });
   const salvar = useAcao(salvarServico, { sucesso: "Serviço salvo", aoConcluir: () => setEditando(null) });
   const excluir = useAcao(excluirServico, { sucesso: "Serviço excluído" });
   const atual = editando && editando !== "novo" ? editando : null;
-  const tipos = [...new Set(servicos.map((s) => s.tipo))];
 
   const filtrados = useMemo(() => {
     const t = normalizar(busca);
-    return servicos.filter((s) => !t || normalizar(`${s.nome} ${s.tipo}`).includes(t));
+    return servicos.filter((s) => !t || normalizar(`${s.nome} ${NOME_TIPO_SERVICO[s.tipo] ?? s.tipo}`).includes(t));
   }, [servicos, busca]);
 
   function abrir(s: Servico | "novo") {
     setEditando(s);
-    setForm(s === "novo" ? { nome: "", tipo: "cobertura" } : { nome: s.nome, tipo: s.tipo });
+    setForm(s === "novo" ? { nome: "", tipo: "beneficio" } : { nome: s.nome, tipo: s.tipo });
   }
 
   return (
@@ -61,7 +62,7 @@ export function EditorServicos({ servicos }: { servicos: Servico[] }) {
               <TableRow key={s.id}>
                 <TableCell className="max-w-lg whitespace-normal pl-4 font-medium">{s.nome}</TableCell>
                 <TableCell>
-                  <Badge variant="outline" className="capitalize">{s.tipo}</Badge>
+                  <Badge variant="outline">{NOME_TIPO_SERVICO[s.tipo] ?? s.tipo}</Badge>
                 </TableCell>
                 <TableCell className="text-muted-foreground">{s.planos}</TableCell>
                 <TableCell className="pr-4 text-right">
@@ -91,14 +92,20 @@ export function EditorServicos({ servicos }: { servicos: Servico[] }) {
             <Campo label="Nome">
               <Input value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} />
             </Campo>
-            <Campo label="Tipo" dica={`Usados hoje: ${tipos.join(", ")}`}>
-              <Input value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} list="tipos-servico" />
+            <Campo label="Tipo" dica="Assistência: guincho, chaveiro, pane e afins. Benefício: coberturas como colisão, roubo e terceiros.">
+              <Select value={form.tipo} onValueChange={(tipo) => setForm({ ...form, tipo })}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Escolha o tipo" />
+                </SelectTrigger>
+                <SelectContent>
+                  {TIPOS_SERVICO.map((t) => (
+                    <SelectItem key={t.id} value={t.id}>
+                      {t.nome}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </Campo>
-            <datalist id="tipos-servico">
-              {tipos.map((t) => (
-                <option key={t} value={t} />
-              ))}
-            </datalist>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditando(null)}>
