@@ -160,6 +160,8 @@
 
 @media print {
   .no-print { display: none !important; }
+  /* Imprime as cores (cabeçalho escuro, faixas) mesmo sem "gráficos de plano de fundo" marcado */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: white !important; }
-  @page { margin: 12mm; }
+  @page { size: A4; margin: 8mm; }
 }

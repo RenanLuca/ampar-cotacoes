@@ -8,6 +8,7 @@ import { categoriaPelaLista } from "@/lib/cotacao/motor";
 import { normalizar } from "@/lib/cotacao/normalizar";
 import type { MarcaNaLista, TipoVeiculo } from "@/lib/cotacao/tipos";
 import { criarClienteServidor } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
 
 import { BuscaVeiculos } from "./busca";
 
@@ -26,6 +27,7 @@ export default async function VeiculosPage({ searchParams }: PageProps<"/config/
   const marca = texto("marca");
   const modelo = texto("modelo");
   const marcaNorm = normalizar(marca);
+  const modeloNorm = normalizar(modelo);
 
   const nomeCategoria = Object.fromEntries(catalogo.categorias.map((c) => [c.id, c.nome]));
   const doTipo = catalogo.categorias.filter((c) => c.tipo_veiculo === tipo);
@@ -110,21 +112,49 @@ export default async function VeiculosPage({ searchParams }: PageProps<"/config/
                   {l.familias.length} famílias · {l.versoes.length} versões
                 </span>
               </summary>
-              <div className="space-y-3 border-t p-4 text-sm">
+              <div className="space-y-5 border-t p-4 text-sm">
                 {l.familias.length > 0 && (
                   <div>
-                    <p className="mb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                      Famílias (o modelo começa com)
+                    <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Famílias <span className="normal-case tracking-normal">(o modelo começa com)</span>
                     </p>
-                    <p className="leading-relaxed">{l.familias.join(" · ")}</p>
+                    <ul className="flex flex-wrap gap-1.5">
+                      {l.familias.map((fam) => (
+                        <li
+                          key={fam}
+                          className={cn(
+                            "rounded-md border px-2 py-0.5 text-xs font-medium",
+                            modeloNorm && modeloNorm.startsWith(normalizar(fam))
+                              ? "border-destaque bg-destaque-claro text-destaque-escuro"
+                              : "bg-secondary/60",
+                          )}
+                        >
+                          {fam}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
                 {l.versoes.length > 0 && (
                   <div>
-                    <p className="mb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                      Versões (nome exato)
+                    <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Versões <span className="normal-case tracking-normal">(nome exato, {l.versoes.length})</span>
                     </p>
-                    <p className="max-h-64 overflow-auto leading-relaxed text-muted-foreground">{l.versoes.join(" · ")}</p>
+                    <div className="max-h-80 overflow-auto rounded-xl border">
+                      <ul className="grid sm:grid-cols-2 xl:grid-cols-3">
+                        {[...l.versoes].sort((x, y) => x.localeCompare(y, "pt-BR")).map((v) => (
+                          <li
+                            key={v}
+                            className={cn(
+                              "border-b px-3 py-1.5 text-xs sm:border-r",
+                              modeloNorm && normalizar(v) === modeloNorm && "bg-destaque-claro font-medium text-destaque-escuro",
+                            )}
+                          >
+                            {v}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 )}
               </div>

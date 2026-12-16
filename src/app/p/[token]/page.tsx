@@ -104,7 +104,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
     <main className="min-h-svh bg-[oklch(0.955_0.008_95)] px-3 py-5 sm:px-6 sm:py-10 print:bg-white print:p-0">
       <article className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(27,42,74,0.25)] print:max-w-none print:rounded-none print:shadow-none">
         {/* Cabeçalho */}
-        <header className="relative overflow-hidden bg-marca-escura px-6 py-7 text-white sm:px-10 sm:py-9">
+        <header className="relative overflow-hidden bg-marca-escura px-6 py-7 text-white sm:px-10 sm:py-9 print:px-8 print:py-4">
           <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute -top-16 -right-16 size-72 opacity-[0.12]">
             <path d={ROSA} fill="none" stroke="var(--destaque)" strokeWidth="0.8" strokeLinejoin="round" />
           </svg>
@@ -124,7 +124,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
               </p>
             </div>
           </div>
-          <p className="relative mt-7 max-w-xl text-lg text-white/90 sm:text-xl">
+          <p className="relative mt-7 max-w-xl text-lg text-white/90 sm:text-xl print:mt-3 print:text-base">
             <span className="font-medium text-destaque">{primeiroNome}</span>, preparamos esta proposta de proteção para{" "}
             {s.veiculo.tipo === "moto" ? "a sua moto" : "o seu veículo"}.
           </p>
@@ -141,7 +141,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
         )}
 
         {/* Dados */}
-        <section className="grid grid-cols-2 gap-5 border-b px-6 py-6 sm:grid-cols-4 sm:px-10">
+        <section className="grid grid-cols-2 gap-5 border-b px-6 py-6 sm:grid-cols-4 sm:px-10 print:grid-cols-4 print:gap-4 print:px-8 print:py-3 print:text-sm">
           <Info rotulo="Cliente">{s.cliente.nome}</Info>
           <Info rotulo="Veículo" className="col-span-2 sm:col-span-1">
             {s.veiculo.marca} {s.veiculo.modelo} {s.veiculo.ano ?? ""}
@@ -156,19 +156,19 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
         </section>
 
         {/* Planos */}
-        <section className="space-y-4 px-6 py-7 sm:px-10">
+        <section className="space-y-4 px-6 py-7 sm:px-10 print:space-y-2 print:px-8 print:py-3">
           <div>
-            <span aria-hidden="true" className="mb-2.5 block h-1 w-8 rounded-full bg-destaque" />
-            <h2 className="text-xl font-semibold">{planos.length > 1 ? "Planos disponíveis" : "Seu plano"}</h2>
+            <span aria-hidden="true" className="mb-2.5 block h-1 w-8 rounded-full bg-destaque print:hidden" />
+            <h2 className="text-xl font-semibold print:text-base">{planos.length > 1 ? "Planos disponíveis" : "Seu plano"}</h2>
           </div>
-          <div className={cn("grid gap-4", planos.length > 1 && "md:grid-cols-2")}>
+          <div className={cn("grid gap-4 print:gap-3", planos.length > 1 && "md:grid-cols-2 print:grid-cols-2")}>
             {planos.map((p) => {
               const marcados = p.adicionais_oferecidos.filter((a) => a.marcado);
               return (
                 <div
                   key={p.plano}
                   className={cn(
-                    "relative flex flex-col overflow-hidden rounded-2xl border p-5 break-inside-avoid",
+                    "relative flex flex-col overflow-hidden rounded-2xl border p-5 break-inside-avoid print:rounded-xl print:p-4",
                     p.selecionado ? "border-2 border-destaque bg-destaque-claro/30" : "border-border",
                   )}
                 >
@@ -183,7 +183,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
                       </span>
                     )}
                   </div>
-                  <p className="tabular mt-4 font-heading text-4xl font-semibold tracking-tight">
+                  <p className="tabular mt-4 font-heading text-4xl font-semibold tracking-tight print:mt-1.5 print:text-2xl">
                     {formatarCentavos(p.mensalidade_final_centavos)}
                     <span className="ml-1 text-base font-normal text-muted-foreground">/mês</span>
                   </p>
@@ -198,16 +198,16 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
                       Adesão <span className="tabular font-medium">{formatarCentavos(p.adesao_final_centavos)}</span>
                     </p>
                   )}
-                  <ul className="mt-5 grid gap-1.5 text-sm">
+                  <ul className="mt-5 grid gap-1.5 text-sm print:mt-2.5 print:gap-0 print:text-[10.5px] print:leading-[1.45]">
                     {p.servicos.map((sv) => (
                       <li key={sv.id} className="flex gap-2">
-                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-marca" />
+                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-marca print:mt-px print:size-3" />
                         <span>{sv.texto}</span>
                       </li>
                     ))}
                     {marcados.map((a) => (
                       <li key={a.id} className="flex gap-2 font-medium">
-                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-destaque-escuro" />
+                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-destaque-escuro print:mt-px print:size-3" />
                         <span>{a.nome} (adicional)</span>
                       </li>
                     ))}
@@ -219,7 +219,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
         </section>
 
         {/* Valores únicos */}
-        <section className="grid gap-5 bg-destaque-claro/50 px-6 py-6 sm:grid-cols-3 sm:px-10">
+        <section className="grid gap-5 bg-destaque-claro/50 px-6 py-6 break-inside-avoid sm:grid-cols-3 sm:px-10 print:grid-cols-3 print:px-8 print:py-3">
           <Info rotulo={adesaoUnica ? "Adesão (paga uma vez)" : "Adesão do plano escolhido"}>
             <span className="tabular text-lg">
               {formatarCentavos(escolhido ? escolhido.adesao_final_centavos : r.planos[0].adesao_final_centavos)}
@@ -264,7 +264,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
           </div>
         </section>
 
-        <footer className="border-t px-6 py-5 text-xs leading-relaxed text-muted-foreground sm:px-10">
+        <footer className="border-t px-6 py-5 text-xs leading-relaxed text-muted-foreground break-inside-avoid sm:px-10 print:px-8 print:py-2.5 print:text-[9px]">
           Valores calculados pela {r.tabela_nome}, regional {r.regional_nome}, categoria {r.categoria_nome}, em{" "}
           {formatarData(s.data_cotacao)}. Proposta gerada em {formatarDataHora(proposta.criado_em)} e válida até{" "}
           {formatarData(proposta.valida_ate)}. A mensalidade não inclui a adesão nem a participação. Ampar Proteção
