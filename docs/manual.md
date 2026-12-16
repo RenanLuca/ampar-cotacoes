@@ -34,10 +34,15 @@ vencendo** nos próximos 2 dias e **leads sem cotação**.
 Menu **Nova negociação** (ou o botão no Início e no Funil).
 
 1. **Cliente:** nome e celular (WhatsApp). E-mail é opcional.
-2. **Veículo:** escolha Carro, Moto ou Caminhão e busque na FIPE: marca, modelo e ano. O valor FIPE
-   vem sozinho. Se a FIPE estiver fora do ar ou o carro não aparecer, use **Digitar à mão**.
+2. **Veículo:** escolha Carro, Moto ou Caminhão e busque na FIPE: marca, modelo e ano. Aparece um
+   resumo em verde com o veículo, o código FIPE e o valor, que vem sozinho. Se a FIPE estiver fora
+   do ar ou o carro não aparecer, use **Digitar à mão**.
 3. **Estado onde circula:** é ele que define a regional e a tabela de preços. Placa é opcional.
 4. **Salvar e cotar** leva direto para os planos. **Salvar como lead** guarda para cotar depois.
+
+**Cliente repetido:** se o celular ou a placa já estão em outra negociação, aparece um aviso em
+amarelo com o número, a etapa e o vendedor dela, mesmo que seja de um colega. O aviso não impede de
+salvar: serve para continuar pela negociação que já existe e o cliente não receber duas propostas.
 
 ![Nova negociação preenchida](manual/03-nova-negociacao.jpg)
 
@@ -64,6 +69,12 @@ O **Resumo** à direita mostra plano, mensalidade, adesão, participação e a v
 Clique em **Gerar cotação**. Ela ganha um número e vira um retrato: **não muda mais**, nem se a tabela
 de preços mudar depois. Precisa de outros valores? Clique em **Nova cotação** na negociação.
 
+**Renovar:** a proposta venceu ou a tabela mudou? Na cotação, **Renovar proposta** (ou **Recotar com
+estes ajustes**, se ainda estiver válida) abre o cotador com o mesmo plano, adicionais, cupom e adesão
+da cotação anterior, já recalculados pela tabela de hoje. É só conferir e gerar a nova cotação.
+
+![Renovar com os mesmos ajustes](manual/15-renovar.jpg)
+
 Na página da negociação ficam os dados do cliente e do veículo (com atalhos para conversar, ligar e
 mandar e-mail), as cotações geradas e o histórico de tudo o que aconteceu.
 
@@ -84,8 +95,10 @@ avisa: a cotação ganha a marca **Vista** e aparece no Início em "Abriram a pr
 
 Abre sem login, no computador e no celular. Traz o cliente e o veículo, os planos com mensalidade e
 serviços (o escolhido em destaque), a adesão, a participação em evento, a validade e o contato do
-vendedor. O cliente pode chamar no WhatsApp (**Quero contratar**) ou **Salvar em PDF** (sai em uma
-folha A4).
+vendedor. Cada plano tem o seu botão **Quero o (plano)**, que abre o WhatsApp do vendedor com a
+mensagem pronta dizendo o plano e o valor escolhidos. Embaixo ficam **Falar com o consultor**, para
+tirar dúvidas, e **Salvar em PDF** (sai em uma folha A4). Se a proposta venceu, os botões dos planos
+somem e o cliente pode pedir os valores atualizados.
 
 ![Proposta no computador](manual/06-proposta.jpg)
 
@@ -132,6 +145,12 @@ Se for erro de digitação, use **Corrigir dados** e cote de novo.
 ## Para o administrador: Configuração
 
 O menu **Configuração** só aparece para o administrador.
+
+No **Início**, o administrador vê também o **Desempenho por vendedor** do mês: negociações em aberto,
+cotações, propostas enviadas, propostas abertas pelo cliente, vendas, perdidas e a conversão. Clicar no
+nome abre o Funil filtrado por aquele vendedor.
+
+![Desempenho por vendedor](manual/16-desempenho.jpg)
 
 | Tela | O que se edita |
 |---|---|

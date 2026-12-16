@@ -149,6 +149,15 @@ scripts/setup-db.ts   migrations + carga do dados.json + usuários de teste
 - **Carregamento e erro**: toda tela interna tem esqueleto com o mesmo desenho da página (`loading.tsx`)
   e uma tela de erro com "Tentar de novo" e o código para o suporte (`error.tsx`, `global-error.tsx`).
   A proposta pública tem a própria tela de erro, sem link para a área interna.
+- **Além do pedido, pensando no dia a dia da venda**:
+  - cada plano da proposta tem o botão **Quero o (plano)**, que manda ao vendedor no WhatsApp o plano e
+    o valor escolhidos;
+  - **aviso de cliente repetido** (mesmo celular ou placa), inclusive de outro vendedor, por uma função
+    `security definer` que devolve só o resumo; o vendedor continua sem ver as negociações dos colegas;
+  - **renovar** a cotação com os mesmos plano, adicionais, cupom e adesão, recalculados pela tabela
+    de hoje (a cotação antiga não muda);
+  - **desempenho por vendedor** no Início do administrador: cotações, enviadas, abertas, vendas e
+    conversão do mês.
 - **Fora do escopo**: multiempresa, notificações por e-mail, assinatura digital e pagamento.
 
 ## Autoria
