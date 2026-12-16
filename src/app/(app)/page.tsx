@@ -13,6 +13,7 @@ import Link from "next/link";
 
 import { EtapaBadge } from "@/components/app/etapa-badge";
 import { DesempenhoVendedores } from "@/components/app/desempenho-vendedores";
+import { FiltroPeriodo } from "@/components/app/filtro-periodo";
 import { Pagina } from "@/components/app/pagina";
 import { Button } from "@/components/ui/button";
 import { exigirUsuario } from "@/lib/auth";
@@ -20,6 +21,7 @@ import { formatarCentavos } from "@/lib/cotacao/dinheiro";
 import { somarDias } from "@/lib/cotacao/motor";
 import { formatarData, hojeSP, instanteHaDias, tempoAtras } from "@/lib/datas";
 import { formatarNumero, type Etapa } from "@/lib/dominio";
+import { lerPeriodo } from "@/lib/periodo";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Início" };
@@ -116,28 +118,33 @@ function saudacao() {
 
 export default async function InicioPage({ searchParams }: PageProps<"/">) {
   const usuario = await exigirUsuario();
-  const { aviso } = await searchParams;
+  const { aviso, periodo } = await searchParams;
+  const dias = lerPeriodo(periodo);
   const supabase = await criarClienteServidor();
   const hoje = hojeSP();
-  const seteDias = instanteHaDias(7);
-  // Meia-noite do dia 1 no horário de Brasília (sem horário de verão desde 2019).
-  const inicioMes = `${hoje.slice(0, 8)}01T00:00:00-03:00`;
+  // Os números do topo e o desempenho por vendedor seguem o período escolhido (7, 15 ou 30 dias).
+  const desde = instanteHaDias(dias);
 
   const contar = (q: PromiseLike<{ count: number | null }>) => q.then((r) => r.count ?? 0);
 
-  const [abertas, cotacoes7, enviadas7, vendasMes, perdidas, vendas, vistas, vencendo, leads] = await Promise.all([
+  const [abertas, cotacoesPeriodo, enviadasPeriodo, vendas, perdidas, vistas, vencendo, leads] = await Promise.all([
     contar(supabase.from("negociacoes").select("id", { count: "exact", head: true }).in("etapa", ABERTAS)),
-    contar(supabase.from("cotacoes").select("id", { count: "exact", head: true }).gte("criado_em", seteDias)),
-    contar(supabase.from("cotacoes").select("id", { count: "exact", head: true }).gte("enviada_em", seteDias)),
+    contar(supabase.from("cotacoes").select("id", { count: "exact", head: true }).gte("criado_em", desde)),
+    contar(supabase.from("cotacoes").select("id", { count: "exact", head: true }).gte("enviada_em", desde)),
     contar(
       supabase
         .from("negociacoes")
         .select("id", { count: "exact", head: true })
         .eq("etapa", "venda")
-        .gte("atualizado_em", inicioMes),
+        .gte("atualizado_em", desde),
     ),
-    contar(supabase.from("negociacoes").select("id", { count: "exact", head: true }).eq("etapa", "perdida")),
-    contar(supabase.from("negociacoes").select("id", { count: "exact", head: true }).eq("etapa", "venda")),
+    contar(
+      supabase
+        .from("negociacoes")
+        .select("id", { count: "exact", head: true })
+        .eq("etapa", "perdida")
+        .gte("atualizado_em", desde),
+    ),
     supabase
       .from("cotacoes")
       .select("id, numero, vista_em, visualizacoes, mensalidade_escolhida_centavos, negociacoes!inner(id, cliente_nome, etapa)")
@@ -183,14 +190,22 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
         </div>
       )}
 
+      <div className="mb-3 flex justify-end">
+        <FiltroPeriodo atual={dias} />
+      </div>
+
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicador rotulo="Negociações abertas" valor={abertas} icone={PersonIcon} tom="marca" href="/negociacoes" />
-        <Indicador rotulo="Cotações" valor={cotacoes7} detalhe="nos últimos 7 dias" icone={FileTextIcon} tom="ceu" href="/cotacoes" />
-        <Indicador rotulo="Propostas enviadas" valor={enviadas7} detalhe="nos últimos 7 dias" icone={PaperPlaneIcon} tom="destaque" />
+        <Indicador rotulo="Negociações abertas" valor={abertas} detalhe="agora" icone={PersonIcon} tom="marca" href="/negociacoes" />
+        <Indicador rotulo="Cotações" valor={cotacoesPeriodo} detalhe={`nos últimos ${dias} dias`} icone={FileTextIcon} tom="ceu" href="/cotacoes" />
+        <Indicador rotulo="Propostas enviadas" valor={enviadasPeriodo} detalhe={`nos últimos ${dias} dias`} icone={PaperPlaneIcon} tom="destaque" />
         <Indicador
-          rotulo="Vendas no mês"
-          valor={vendasMes}
-          detalhe={fechadas ? `${Math.round((vendas / fechadas) * 100)}% de conversão nas fechadas` : "Nenhuma fechada ainda"}
+          rotulo="Vendas"
+          valor={vendas}
+          detalhe={
+            fechadas
+              ? `nos últimos ${dias} dias · ${Math.round((vendas / fechadas) * 100)}% de conversão`
+              : `nenhuma fechada nos últimos ${dias} dias`
+          }
           icone={CheckCircledIcon}
           tom="verde"
         />
@@ -276,7 +291,7 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
         </Lista>
       </div>
 
-      {usuario.papel === "admin" && <DesempenhoVendedores inicioMes={inicioMes} />}
+      {usuario.papel === "admin" && <DesempenhoVendedores desde={desde} dias={dias} />}
     </Pagina>
   );
 }

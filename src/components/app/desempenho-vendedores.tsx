@@ -18,15 +18,15 @@ type Linha = {
 const ABERTAS = ["novo_lead", "cotacao", "em_negociacao"];
 
 /**
- * Painel do gestor (só administrador): o funil de cada vendedor no mês, para ver quem precisa de
+ * Painel do gestor (só administrador): o funil de cada vendedor no período, para ver quem precisa de
  * ajuda (cota pouco, envia pouco, o cliente não abre, perde muito). A RLS já limita os dados ao admin.
  */
-export async function DesempenhoVendedores({ inicioMes }: { inicioMes: string }) {
+export async function DesempenhoVendedores({ desde, dias }: { desde: string; dias: number }) {
   const supabase = await criarClienteServidor();
   const [perfis, negociacoes, cotacoes] = await Promise.all([
     supabase.from("profiles").select("id, nome, papel, ativo"),
     supabase.from("negociacoes").select("vendedor_id, etapa, atualizado_em"),
-    supabase.from("cotacoes").select("criado_por, enviada_em, vista_em").gte("criado_em", inicioMes),
+    supabase.from("cotacoes").select("criado_por, enviada_em, vista_em").gte("criado_em", desde),
   ]);
 
   const linhas = new Map<string, Linha>();
@@ -38,8 +38,8 @@ export async function DesempenhoVendedores({ inicioMes }: { inicioMes: string })
     const l = linhas.get(n.vendedor_id);
     if (!l) continue;
     if (ABERTAS.includes(n.etapa)) l.abertas++;
-    if (n.atualizado_em >= inicioMes && n.etapa === "venda") l.vendas++;
-    if (n.atualizado_em >= inicioMes && n.etapa === "perdida") l.perdidas++;
+    if (n.atualizado_em >= desde && n.etapa === "venda") l.vendas++;
+    if (n.atualizado_em >= desde && n.etapa === "perdida") l.perdidas++;
   }
   for (const c of cotacoes.data ?? []) {
     const l = linhas.get(c.criado_por);
@@ -63,7 +63,7 @@ export async function DesempenhoVendedores({ inicioMes }: { inicioMes: string })
         <div>
           <h2 className="font-semibold">Desempenho por vendedor</h2>
           <p className="text-xs text-muted-foreground">
-            Cotações, propostas e fechamentos deste mês. Conversão = vendas ÷ (vendas + perdidas).
+            Cotações, propostas e fechamentos dos últimos {dias} dias. Conversão = vendas ÷ (vendas + perdidas).
           </p>
         </div>
       </header>
