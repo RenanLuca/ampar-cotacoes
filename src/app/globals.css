@@ -56,7 +56,7 @@
 }
 
 :root {
-  /* Norte Proteção Veicular: azul-marinho (confiança, rumo) + coral (destaque, energia).
+  /* Ampar Proteção Veicular: azul-marinho (confiança) + coral (destaque, energia).
      O âmbar segue só como cor de aviso (fora da tabela, exige rastreador). */
   --background: oklch(0.982 0.003 92);
   --foreground: oklch(0.22 0.03 264);

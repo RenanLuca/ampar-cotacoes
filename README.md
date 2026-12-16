@@ -1,4 +1,4 @@
-# Norte Proteção Veicular · Motor de cotações
+# Ampar Proteção Veicular · Motor de cotações
 
 [![CI](https://github.com/RenanLuca/teste-liga/actions/workflows/ci.yml/badge.svg)](https://github.com/RenanLuca/teste-liga/actions/workflows/ci.yml)
 
@@ -6,8 +6,8 @@
 
 | Perfil | Login | O que vê |
 |---|---|---|
-| Administrador | `avaliacao.admin@norte.app` | tudo, mais a Configuração (tabelas, planos, usuários e a Conferência dos 10 casos) |
-| Vendedor | `avaliacao.vendedor@norte.app` | as próprias negociações, o cotador e o histórico |
+| Administrador | `avaliacao.admin@ampar.app` | tudo, mais a Configuração (tabelas, planos, usuários e a Conferência dos 10 casos) |
+| Vendedor | `avaliacao.vendedor@ampar.app` | as próprias negociações, o cotador e o histórico |
 
 As senhas seguem junto com a entrega do teste.
 
@@ -44,8 +44,8 @@ npm run dev
 2. carrega regionais, bases, planos, tabelas, faixas e a lista de veículos do `docs/dados.json`
    (só se o banco estiver vazio; `npm run db:setup -- --recarregar` apaga e carrega de novo, sem tocar
    nas negociações);
-3. cria os usuários de teste (`admin@` e `vendedor@norte.app`, para desenvolver, e `avaliacao.admin@` e
-   `avaliacao.vendedor@norte.app`, entregues a quem avalia). Se a senha de algum não estiver no
+3. cria os usuários de teste (`admin@` e `vendedor@ampar.app`, para desenvolver, e `avaliacao.admin@` e
+   `avaliacao.vendedor@ampar.app`, entregues a quem avalia). Se a senha de algum não estiver no
    `.env.local` (`SEED_SENHA_*`, `AVALIACAO_SENHA_*`), ele gera uma e a grava lá.
 
 ### Variáveis de ambiente

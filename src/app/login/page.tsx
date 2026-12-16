@@ -58,7 +58,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           </ol>
         </div>
 
-        <p className="relative text-sm text-white/45">Norte Proteção Veicular · associação de proteção veicular</p>
+        <p className="relative text-sm text-white/45">Ampar Proteção Veicular · associação de proteção veicular</p>
       </section>
 
       {/* Formulário */}

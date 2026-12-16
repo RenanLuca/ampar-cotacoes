@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/p/[token]">): Pro
 
   // Título e texto do cartão que aparece quando o link é colado no WhatsApp.
   const s = p.snapshot;
-  const titulo = `Proposta nº ${formatarNumero(p.numero)} · Norte Proteção Veicular`;
+  const titulo = `Proposta nº ${formatarNumero(p.numero)} · Ampar Proteção Veicular`;
   const escolhido = s.resultado.planos.find((x) => x.selecionado);
   const descricao = [
     `${s.cliente.nome.split(" ")[0]}, sua proposta de proteção para ${s.veiculo.marca} ${s.veiculo.modelo.replace(/\.+$/, "")}.`,
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: PageProps<"/p/[token]">): Pro
     title: `Proposta nº ${formatarNumero(p.numero)}`,
     description: descricao,
     robots: { index: false, follow: false },
-    openGraph: { type: "website", siteName: "Norte Proteção Veicular", locale: "pt_BR", title: titulo, description: descricao },
+    openGraph: { type: "website", siteName: "Ampar Proteção Veicular", locale: "pt_BR", title: titulo, description: descricao },
     twitter: { card: "summary_large_image", title: titulo, description: descricao },
   };
 }
@@ -112,21 +112,24 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
             <div className="flex items-center gap-3">
               <LogoMarca className="size-11" contorno />
               <div className="leading-tight">
-                <p className="font-heading text-2xl font-semibold">Norte</p>
+                <p className="font-heading text-2xl font-semibold">Ampar</p>
                 <p className="text-[11px] uppercase tracking-[0.16em] text-white/60">Proteção Veicular</p>
               </div>
             </div>
             <div className="text-sm sm:text-right">
-              <p className="font-heading text-lg font-medium">Proposta nº {numero}</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-destaque">Proposta</p>
+              <p className="font-heading text-lg font-medium">nº {numero}</p>
               <p className="text-white/70">
                 Emitida em {formatarData(s.data_cotacao)} · válida até {formatarData(proposta.valida_ate)}
               </p>
             </div>
           </div>
           <p className="relative mt-7 max-w-xl text-lg text-white/90 sm:text-xl">
-            {primeiroNome}, preparamos esta proposta de proteção para{" "}
+            <span className="font-medium text-destaque">{primeiroNome}</span>, preparamos esta proposta de proteção para{" "}
             {s.veiculo.tipo === "moto" ? "a sua moto" : "o seu veículo"}.
           </p>
+          {/* Faixa coral fechando o cabeçalho */}
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-destaque" />
         </header>
 
         {vencida && (
@@ -154,9 +157,10 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
 
         {/* Planos */}
         <section className="space-y-4 px-6 py-7 sm:px-10">
-          <h2 className="text-xl font-semibold">
-            {planos.length > 1 ? "Planos disponíveis" : "Seu plano"}
-          </h2>
+          <div>
+            <span aria-hidden="true" className="mb-2.5 block h-1 w-8 rounded-full bg-destaque" />
+            <h2 className="text-xl font-semibold">{planos.length > 1 ? "Planos disponíveis" : "Seu plano"}</h2>
+          </div>
           <div className={cn("grid gap-4", planos.length > 1 && "md:grid-cols-2")}>
             {planos.map((p) => {
               const marcados = p.adicionais_oferecidos.filter((a) => a.marcado);
@@ -164,8 +168,8 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
                 <div
                   key={p.plano}
                   className={cn(
-                    "flex flex-col rounded-2xl border p-5 break-inside-avoid",
-                    p.selecionado ? "border-2 border-marca-escura" : "border-border",
+                    "relative flex flex-col overflow-hidden rounded-2xl border p-5 break-inside-avoid",
+                    p.selecionado ? "border-2 border-destaque bg-destaque-claro/30" : "border-border",
                   )}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -174,8 +178,8 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
                       <p className="text-sm text-muted-foreground">{p.descricao}</p>
                     </div>
                     {p.selecionado && (
-                      <span className="rounded-full bg-marca-escura px-3 py-1 text-xs font-medium text-white">
-                        Escolhido
+                      <span className="inline-flex items-center gap-1 rounded-full bg-destaque px-3 py-1 text-xs font-medium text-white">
+                        <CheckIcon className="size-3.5" /> Escolhido
                       </span>
                     )}
                   </div>
@@ -203,7 +207,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
                     ))}
                     {marcados.map((a) => (
                       <li key={a.id} className="flex gap-2 font-medium">
-                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-amber-600" />
+                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-destaque-escuro" />
                         <span>{a.nome} (adicional)</span>
                       </li>
                     ))}
@@ -215,7 +219,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
         </section>
 
         {/* Valores únicos */}
-        <section className="grid gap-5 bg-muted/60 px-6 py-6 sm:grid-cols-3 sm:px-10">
+        <section className="grid gap-5 bg-destaque-claro/50 px-6 py-6 sm:grid-cols-3 sm:px-10">
           <Info rotulo={adesaoUnica ? "Adesão (paga uma vez)" : "Adesão do plano escolhido"}>
             <span className="tabular text-lg">
               {formatarCentavos(escolhido ? escolhido.adesao_final_centavos : r.planos[0].adesao_final_centavos)}
@@ -263,7 +267,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
         <footer className="border-t px-6 py-5 text-xs leading-relaxed text-muted-foreground sm:px-10">
           Valores calculados pela {r.tabela_nome}, regional {r.regional_nome}, categoria {r.categoria_nome}, em{" "}
           {formatarData(s.data_cotacao)}. Proposta gerada em {formatarDataHora(proposta.criado_em)} e válida até{" "}
-          {formatarData(proposta.valida_ate)}. A mensalidade não inclui a adesão nem a participação. Norte Proteção
+          {formatarData(proposta.valida_ate)}. A mensalidade não inclui a adesão nem a participação. Ampar Proteção
           Veicular é uma associação de proteção veicular; esta proposta não é apólice de seguro.
         </footer>
       </article>

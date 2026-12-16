@@ -60,7 +60,7 @@ export function FormLogin({ voltar }: { voltar?: string }) {
           autoComplete="email"
           inputMode="email"
           autoFocus
-          placeholder="voce@norte.app"
+          placeholder="voce@ampar.app"
           className="h-11"
           {...form.register("email")}
         />

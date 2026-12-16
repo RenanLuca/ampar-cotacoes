@@ -89,7 +89,7 @@ export function CartaoCompartilhar({ dados }: { dados?: DadosCartao }) {
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <Simbolo tamanho={76} />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 46, fontWeight: 700, letterSpacing: -1 }}>Norte</span>
+            <span style={{ fontSize: 46, fontWeight: 700, letterSpacing: -1 }}>Ampar</span>
             <span style={{ fontSize: 17, letterSpacing: 5, color: COR.suave }}>PROTEÇÃO VEICULAR</span>
           </div>
         </div>

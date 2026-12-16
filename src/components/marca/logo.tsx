@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-// Norte: a rosa dos ventos num selo quadrado. A estrela de quatro pontas em creme sobre o
+// Ampar: a rosa dos ventos num selo quadrado (rumo certo, alguém olhando por você). A estrela de quatro pontas em creme sobre o
 // azul-marinho, com a ponta do norte em coral. Lê bem de 16px (favicon) a tamanho grande.
 export const SELO =
   "M12 3h16a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9Z";
@@ -39,7 +39,7 @@ export function Logo({ className, claro = false }: { className?: string; claro?:
             claro ? "text-white" : "text-marca-escura",
           )}
         >
-          Norte
+          Ampar
         </span>
         <span
           className={cn(

@@ -17,9 +17,9 @@ export default function ErroGlobal({ error, retry }: { error: unknown; retry: ()
           color: "#14302b",
         }}
       >
-        <title>Erro · Norte</title>
+        <title>Erro · Ampar</title>
         <main style={{ maxWidth: 420, padding: 24, textAlign: "center" }}>
-          <p style={{ fontWeight: 700, letterSpacing: "0.02em", color: "#1b2a4a" }}>Norte Proteção Veicular</p>
+          <p style={{ fontWeight: 700, letterSpacing: "0.02em", color: "#1b2a4a" }}>Ampar Proteção Veicular</p>
           <h1 style={{ fontSize: 22, margin: "16px 0 8px" }}>Algo deu errado</h1>
           <p style={{ color: "#5b6b67", fontSize: 14, lineHeight: 1.5 }}>
             O sistema não conseguiu abrir agora. Tente de novo em instantes.

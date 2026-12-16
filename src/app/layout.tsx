@@ -10,7 +10,7 @@ const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 const heading = Bricolage_Grotesque({ variable: "--font-heading", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Norte Proteção Veicular", template: "%s · Norte" },
+  title: { default: "Ampar Proteção Veicular", template: "%s · Ampar" },
   description: "Cotação de proteção veicular: do cliente à proposta, com as tabelas da operação.",
   robots: { index: false, follow: false },
 };
