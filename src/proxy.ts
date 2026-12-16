@@ -5,7 +5,8 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 
 // Renova a sessão do Supabase a cada requisição e manda pro login quem não está logado.
 // A autorização de verdade acontece de novo no servidor (páginas, actions e RLS).
-const ROTAS_PUBLICAS = ["/login", "/p/"];
+// opengraph-image: a imagem do cartão de prévia, pedida pelo robô do WhatsApp sem login.
+const ROTAS_PUBLICAS = ["/login", "/p/", "/opengraph-image"];
 
 export async function proxy(request: NextRequest) {
   let resposta = NextResponse.next({ request });

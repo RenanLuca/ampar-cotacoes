@@ -125,6 +125,9 @@ scripts/setup-db.ts   migrations + carga do dados.json + usuários de teste
   o usuário não tem política de insert; só o servidor grava, depois de recalcular.
 - **Proposta pública por token** de 36 caracteres hexadecimais aleatórios, lida por uma função
   `security definer` que devolve só aquela proposta e conta a visualização.
+- **Prévia no WhatsApp**: o link da proposta abre um cartão com o logo, o número, o veículo e o preço
+  escolhido (`opengraph-image`). O robô que monta a prévia não conta como "o cliente abriu": a função
+  `proposta_publica` só conta a visualização quando quem pede não é robô nem está logado.
 - **Cupom**: só 5, 10 ou 15%. `cupom_pct: 0` é tratado como cupom inválido (só ausente ou `null` é
   “sem cupom”).
 - **Marca repetida na mesma categoria** (grafias diferentes no `dados.json`): as entradas são unidas

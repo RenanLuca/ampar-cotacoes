@@ -1,5 +1,6 @@
 import { CheckIcon, ExclamationTriangleIcon } from "@radix-ui/react-icons";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { formatarCentavos } from "@/lib/cotacao/dinheiro";
 import type { ResultadoOk } from "@/lib/cotacao/tipos";
 import { formatarData, formatarDataHora, hojeSP } from "@/lib/datas";
+import { ehRobo } from "@/lib/robos";
 import { NOME_UF, formatarCelular, formatarNumero, formatarPlaca, linkWhatsApp } from "@/lib/dominio";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -36,10 +38,12 @@ type Proposta = {
   };
 };
 
+// Robô de prévia (WhatsApp e afins) lê sem contar: só o cliente abrindo conta como visualização.
 const carregar = cache(async (token: string): Promise<Proposta | null> => {
   if (!/^[a-f0-9]{20,64}$/.test(token)) return null;
+  const contar = !ehRobo((await headers()).get("user-agent"));
   const supabase = await criarClienteServidor();
-  const { data, error } = await supabase.rpc("proposta_publica", { p_token: token });
+  const { data, error } = await supabase.rpc("proposta_publica", { p_token: token, p_contar: contar });
   if (error || !data) return null;
   return data as Proposta;
 });
@@ -47,9 +51,25 @@ const carregar = cache(async (token: string): Promise<Proposta | null> => {
 export async function generateMetadata({ params }: PageProps<"/p/[token]">): Promise<Metadata> {
   const { token } = await params;
   const p = await carregar(token);
+  if (!p) return { title: "Proposta", robots: { index: false, follow: false } };
+
+  // Título e texto do cartão que aparece quando o link é colado no WhatsApp.
+  const s = p.snapshot;
+  const titulo = `Proposta nº ${formatarNumero(p.numero)} · Guarida Proteção Veicular`;
+  const escolhido = s.resultado.planos.find((x) => x.selecionado);
+  const descricao = [
+    `${s.cliente.nome.split(" ")[0]}, sua proposta de proteção para ${s.veiculo.marca} ${s.veiculo.modelo.replace(/\.+$/, "")}.`,
+    escolhido && `Plano ${escolhido.nome}: ${formatarCentavos(escolhido.mensalidade_final_centavos)} por mês.`,
+    `Válida até ${formatarData(p.valida_ate)}.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
   return {
-    title: p ? `Proposta nº ${formatarNumero(p.numero)}` : "Proposta",
+    title: `Proposta nº ${formatarNumero(p.numero)}`,
+    description: descricao,
     robots: { index: false, follow: false },
+    openGraph: { type: "website", siteName: "Guarida Proteção Veicular", locale: "pt_BR", title: titulo, description: descricao },
+    twitter: { card: "summary_large_image", title: titulo, description: descricao },
   };
 }
 
