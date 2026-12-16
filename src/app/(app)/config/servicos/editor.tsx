@@ -62,7 +62,16 @@ export function EditorServicos({ servicos }: { servicos: Servico[] }) {
               <TableRow key={s.id}>
                 <TableCell className="max-w-lg whitespace-normal pl-4 font-medium">{s.nome}</TableCell>
                 <TableCell>
-                  <Badge variant="outline">{NOME_TIPO_SERVICO[s.tipo] ?? s.tipo}</Badge>
+                  <Badge
+                    variant="outline"
+                    className={
+                      s.tipo === "assistencia"
+                        ? "border-sky-200 bg-sky-50 text-sky-800"
+                        : "border-destaque/30 bg-destaque-claro text-destaque-escuro"
+                    }
+                  >
+                    {NOME_TIPO_SERVICO[s.tipo] ?? s.tipo}
+                  </Badge>
                 </TableCell>
                 <TableCell className="text-muted-foreground">{s.planos}</TableCell>
                 <TableCell className="pr-4 text-right">
