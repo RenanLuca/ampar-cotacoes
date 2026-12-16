@@ -138,11 +138,14 @@ function Coluna({
   itens,
   admin,
   aoMover,
+  noCelular,
 }: {
   etapa: (typeof ETAPAS)[number];
   itens: CartaoFunil[];
   admin: boolean;
   aoMover: (id: string, etapa: Etapa) => void;
+  /** No celular aparece uma etapa por vez: a escolhida na barra de etapas. */
+  noCelular: boolean;
 }) {
   const { setNodeRef, isOver } = useDroppable({ id: etapa.id });
   const total = itens.reduce((s, n) => s + (n.ultima?.mensalidade_centavos ?? 0), 0);
@@ -151,7 +154,8 @@ function Coluna({
     <section
       ref={setNodeRef}
       className={cn(
-        "flex w-[82vw] shrink-0 snap-start flex-col rounded-2xl bg-muted/70 p-2.5 transition-colors sm:w-64 2xl:w-auto 2xl:min-w-0 2xl:flex-1",
+        "shrink-0 flex-col rounded-2xl bg-muted/70 p-2.5 transition-colors sm:flex sm:w-64 sm:snap-start 2xl:w-auto 2xl:min-w-0 2xl:flex-1",
+        noCelular ? "flex w-full" : "hidden",
         isOver && "bg-secondary ring-2 ring-marca/30",
       )}
       aria-label={etapa.nome}
@@ -172,11 +176,45 @@ function Coluna({
         ))}
         {itens.length === 0 && (
           <p className="rounded-xl border border-dashed px-3 py-6 text-center text-xs text-muted-foreground">
-            Arraste uma negociação para cá
+            <span className="sm:hidden">Nenhuma negociação nesta etapa</span>
+            <span className="hidden sm:inline">Arraste uma negociação para cá</span>
           </p>
         )}
       </div>
     </section>
+  );
+}
+
+/** Barra de etapas do celular: escolhe a etapa visível e recebe cartões arrastados. */
+function AbaEtapa({
+  etapa,
+  quantidade,
+  ativa,
+  aoEscolher,
+}: {
+  etapa: (typeof ETAPAS)[number];
+  quantidade: number;
+  ativa: boolean;
+  aoEscolher: () => void;
+}) {
+  const { setNodeRef, isOver } = useDroppable({ id: `aba:${etapa.id}` });
+  return (
+    <button
+      ref={setNodeRef}
+      type="button"
+      role="tab"
+      aria-selected={ativa}
+      onClick={aoEscolher}
+      className={cn(
+        "flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm whitespace-nowrap transition-colors",
+        ativa ? "border-marca/30 bg-card font-medium text-foreground shadow-xs" : "border-transparent bg-muted/70 text-muted-foreground",
+        isOver && "border-marca bg-secondary ring-2 ring-marca/30",
+      )}
+    >
+      <span className={cn("size-2 rounded-full", etapa.ponto)} />
+      {etapa.nome}
+      <span className={cn("tabular text-xs", ativa ? "text-muted-foreground" : "text-muted-foreground/80")}>{quantidade}</span>
+    </button>
   );
 }
 
@@ -187,6 +225,10 @@ export function QuadroFunil({ inicial, admin }: { inicial: CartaoFunil[]; admin:
   const [vendedor, setVendedor] = useState("todos");
   const [ativo, setAtivo] = useState<string | null>(null);
   const [perdendo, setPerdendo] = useState<string | null>(null);
+  // Etapa visível no celular: começa na primeira que tem negociação.
+  const [etapaCelular, setEtapaCelular] = useState<Etapa>(
+    () => ETAPAS.find((e) => inicial.some((n) => n.etapa === e.id))?.id ?? ETAPAS[0].id,
+  );
 
   const { data: negociacoes = [] } = useQuery({
     queryKey: CHAVE,
@@ -248,7 +290,11 @@ export function QuadroFunil({ inicial, admin }: { inicial: CartaoFunil[]; admin:
 
   function aoSoltar(e: DragEndEvent) {
     setAtivo(null);
-    if (e.over) pedirMover(String(e.active.id), e.over.id as Etapa);
+    if (!e.over) return;
+    const destino = String(e.over.id).replace(/^aba:/, "") as Etapa;
+    pedirMover(String(e.active.id), destino);
+    // Soltou numa etapa da barra: mostra a etapa para onde o cartão foi.
+    if (String(e.over.id).startsWith("aba:") && destino !== "perdida") setEtapaCelular(destino);
   }
 
   const arrastado = negociacoes.find((n) => n.id === ativo);
@@ -301,7 +347,25 @@ export function QuadroFunil({ inicial, admin }: { inicial: CartaoFunil[]; admin:
           onDragEnd={aoSoltar}
           onDragCancel={() => setAtivo(null)}
         >
-          <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:snap-none 2xl:mx-0 2xl:overflow-visible 2xl:px-0">
+          <div
+            role="tablist"
+            aria-label="Etapas do funil"
+            className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:hidden"
+          >
+            {ETAPAS.map((etapa) => (
+              <AbaEtapa
+                key={etapa.id}
+                etapa={etapa}
+                quantidade={filtradas.filter((n) => n.etapa === etapa.id).length}
+                ativa={etapaCelular === etapa.id}
+                aoEscolher={() => setEtapaCelular(etapa.id)}
+              />
+            ))}
+          </div>
+          <p className="-mt-2 text-xs text-muted-foreground sm:hidden">
+            Segure um cartão e solte numa etapa para movê-lo.
+          </p>
+          <div className="flex gap-3 pb-4 sm:-mx-6 sm:snap-x sm:snap-mandatory sm:overflow-x-auto sm:px-6 lg:snap-none 2xl:mx-0 2xl:overflow-visible 2xl:px-0">
             {ETAPAS.map((etapa) => (
               <Coluna
                 key={etapa.id}
@@ -309,6 +373,7 @@ export function QuadroFunil({ inicial, admin }: { inicial: CartaoFunil[]; admin:
                 itens={filtradas.filter((n) => n.etapa === etapa.id)}
                 admin={admin}
                 aoMover={pedirMover}
+                noCelular={etapaCelular === etapa.id}
               />
             ))}
           </div>
