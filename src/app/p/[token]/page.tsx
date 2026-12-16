@@ -94,10 +94,21 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
   const planos = [...r.planos].sort((a, b) => Number(b.selecionado) - Number(a.selecionado));
   const escolhido = r.planos.find((p) => p.selecionado);
   const primeiroNome = s.cliente.nome.split(" ")[0];
+  const primeiroNomeVendedor = s.vendedor.nome.split(" ")[0];
   const whatsapp = linkWhatsApp(
     s.vendedor.whatsapp,
-    `Olá, ${s.vendedor.nome.split(" ")[0]}! Vi a proposta nº ${numero} e quero seguir.`,
+    vencida
+      ? `Olá, ${primeiroNomeVendedor}! A proposta nº ${numero} venceu. Pode me mandar os valores atualizados?`
+      : `Olá, ${primeiroNomeVendedor}! Vi a proposta nº ${numero} e quero seguir.`,
   );
+  // Um botão por plano: o cliente escolhe na própria proposta e o vendedor já recebe qual plano fechar.
+  const whatsappDoPlano = (p: (typeof r.planos)[number]) =>
+    vencida
+      ? null
+      : linkWhatsApp(
+          s.vendedor.whatsapp,
+          `Olá, ${primeiroNomeVendedor}! Vi a proposta nº ${numero} e quero seguir com o plano ${p.nome} (${formatarCentavos(p.mensalidade_final_centavos)}/mês).`,
+        );
   const adesaoUnica = new Set(r.planos.map((p) => p.adesao_final_centavos)).size === 1;
 
   return (
@@ -212,6 +223,24 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
                       </li>
                     ))}
                   </ul>
+                  {whatsappDoPlano(p) && (
+                    <div className="no-print mt-auto pt-6">
+                      <Button
+                        asChild
+                        variant={p.selecionado ? "default" : "outline"}
+                        className={cn(
+                          "h-11 w-full",
+                          p.selecionado
+                            ? "bg-[#1f9d55] text-white hover:bg-[#1a8a4a]"
+                            : "border-[#1f9d55]/40 text-[#16723e] hover:bg-[#1f9d55]/5",
+                        )}
+                      >
+                        <a href={whatsappDoPlano(p)!} target="_blank" rel="noopener">
+                          <IconeWhatsApp className="size-4" /> Quero o {p.nome}
+                        </a>
+                      </Button>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -251,12 +280,20 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
 
         {/* Ações */}
         <section className="no-print flex flex-col gap-3 border-t px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-          <p className="text-sm text-muted-foreground">Gostou? Fale com {s.vendedor.nome.split(" ")[0]} para fechar a proteção.</p>
+          <p className="text-sm text-muted-foreground">
+            {vencida
+              ? `Peça a ${primeiroNomeVendedor} os valores atualizados.`
+              : `Ficou com dúvida? Fale com ${primeiroNomeVendedor} antes de fechar.`}
+          </p>
           <div className="flex flex-col gap-2 sm:flex-row">
             {whatsapp && (
-              <Button asChild className="h-11 bg-[#1f9d55] text-white hover:bg-[#1a8a4a]">
+              <Button
+                asChild
+                variant={vencida ? "default" : "outline"}
+                className={cn("h-11", vencida && "bg-[#1f9d55] text-white hover:bg-[#1a8a4a]")}
+              >
                 <a href={whatsapp} target="_blank" rel="noopener">
-                  <IconeWhatsApp className="size-4" /> Quero contratar
+                  <IconeWhatsApp className="size-4" /> {vencida ? "Pedir valores novos" : "Falar com o consultor"}
                 </a>
               </Button>
             )}

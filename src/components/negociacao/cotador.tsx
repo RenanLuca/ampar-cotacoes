@@ -236,20 +236,35 @@ const DICAS_FORA: Record<string, string> = {
   acima_do_teto: "Não existe cotar pelo teto. Confira o valor FIPE; se estiver certo, o veículo fica fora da tabela.",
 };
 
+export type AjustesIniciais = {
+  numero: number;
+  plano: string | null;
+  adicionais: Record<string, string[]>;
+  adesoes: Record<string, number>;
+  cupom_pct: number | null;
+};
+
 export function Cotador({
   negociacao,
   admin,
   hoje,
+  inicial,
 }: {
   negociacao: NegociacaoCotador;
   admin: boolean;
   hoje: string;
+  /** Renovar: começa com os ajustes de uma cotação anterior, recalculados pela tabela de hoje. */
+  inicial?: AjustesIniciais;
 }) {
   const router = useRouter();
-  const [plano, setPlano] = useState<string | null>(null);
-  const [adicionais, setAdicionais] = useState<Record<string, string[]>>({});
-  const [adesoes, setAdesoes] = useState<Record<string, number>>({});
-  const [cupom, setCupom] = useState<(typeof CUPONS)[number]>(null);
+  const [plano, setPlano] = useState<string | null>(inicial?.plano ?? null);
+  const [adicionais, setAdicionais] = useState<Record<string, string[]>>(inicial?.adicionais ?? {});
+  const [adesoes, setAdesoes] = useState<Record<string, number>>(inicial?.adesoes ?? {});
+  const [cupom, setCupom] = useState<(typeof CUPONS)[number]>(
+    (CUPONS as readonly (number | null)[]).includes(inicial?.cupom_pct ?? null)
+      ? ((inicial?.cupom_pct ?? null) as (typeof CUPONS)[number])
+      : null,
+  );
   const [data, setData] = useState(hoje);
 
   const entrada: EntradaCotacao = useMemo(
@@ -281,6 +296,8 @@ export function Cotador({
   // Guarda o último resultado com planos: um erro (ex.: adicionais conflitantes) não apaga a tela.
   const [ultimoOk, setUltimoOk] = useState<ResultadoOk | null>(null);
   const resultado = consulta.data;
+  // Renovação: se o plano da cotação antiga não é mais oferecido para esse veículo, volta para "todos".
+  if (resultado?.status === "erro" && resultado.codigo === "plano_indisponivel" && plano) setPlano(null);
   if (resultado?.status === "ok" && resultado !== ultimoOk) setUltimoOk(resultado);
   const ok = resultado?.status === "ok" ? resultado : resultado?.status === "erro" ? ultimoOk : null;
   const calculando = consulta.isFetching || entrada !== entradaAtrasada;
@@ -415,6 +432,13 @@ export function Cotador({
             <Skeleton className="h-[520px] rounded-2xl" />
             <Skeleton className="h-[520px] rounded-2xl" />
           </div>
+        )}
+
+        {inicial && (
+          <p className="rounded-xl border border-marca/20 bg-secondary px-4 py-2.5 text-sm">
+            Começando com os ajustes da cotação nº {String(inicial.numero).padStart(6, "0")} (plano, adicionais, cupom e
+            adesão), recalculados pela tabela de hoje. Confira e gere a nova cotação.
+          </p>
         )}
 
         {ok && resultado?.status !== "fora_da_tabela" && (

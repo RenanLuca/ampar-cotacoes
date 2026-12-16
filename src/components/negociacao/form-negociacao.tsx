@@ -12,6 +12,7 @@ import { criarNegociacao, editarNegociacao } from "@/app/actions/negociacoes";
 import { Campo } from "@/components/app/campo";
 import { Combobox } from "@/components/app/combobox";
 import { InputDinheiro } from "@/components/app/input-dinheiro";
+import { AvisoClienteRepetido } from "@/components/negociacao/aviso-cliente-repetido";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -174,6 +175,12 @@ export function FormNegociacao({
   });
   const erros = form.formState.errors;
   const tipo = useWatch({ control: form.control, name: "veiculo_tipo" });
+  const [celularV, placaV] = useWatch({ control: form.control, name: ["cliente_celular", "veiculo_placa"] });
+  const [marcaV, modeloV, anoV, valorV] = useWatch({
+    control: form.control,
+    name: ["veiculo_marca", "veiculo_modelo", "veiculo_ano", "valor_fipe_centavos"],
+  });
+  const erroVeiculo = erros.veiculo_marca?.message ?? erros.veiculo_modelo?.message ?? erros.valor_fipe_centavos?.message;
 
   function preencherComFipe(v: ValorFipe) {
     const ano = v.modelYear === 32000 ? new Date().getFullYear() : v.modelYear;
@@ -261,51 +268,72 @@ export function FormNegociacao({
 
           {modoFipe && <BuscaFipe key={tipo} tipo={tipo} aoEscolher={preencherComFipe} />}
 
+          {/* No modo FIPE, o que veio da tabela aparece como resumo (sem repetir os campos); para ajustar, "Digitar à mão". */}
+          {modoFipe && refFipe && marcaV && (
+            <div className="flex flex-col gap-1 rounded-xl border border-emerald-200 bg-emerald-50/60 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-medium">
+                  {marcaV} {modeloV} {anoV ?? ""}
+                </p>
+                <p className="text-xs text-muted-foreground">FIPE {refFipe}</p>
+              </div>
+              <p className="tabular text-lg font-semibold">{valorV ? formatarCentavos(valorV) : ""}</p>
+            </div>
+          )}
+          {modoFipe && erroVeiculo && (
+            <p className="text-xs text-destructive">Escolha marca, modelo e ano na FIPE ou use “Digitar à mão”.</p>
+          )}
+
+          {!modoFipe && (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Campo label="Marca" erro={erros.veiculo_marca?.message}>
+                <Input placeholder="Ex.: Hyundai" className="h-10" {...form.register("veiculo_marca")} />
+              </Campo>
+              <Campo label="Modelo" erro={erros.veiculo_modelo?.message} className="lg:col-span-2">
+                <Input placeholder="Como está na FIPE" className="h-10" {...form.register("veiculo_modelo")} />
+              </Campo>
+              <Campo label="Ano do modelo" erro={erros.veiculo_ano?.message}>
+                <Controller
+                  control={form.control}
+                  name="veiculo_ano"
+                  render={({ field }) => (
+                    <Input
+                      inputMode="numeric"
+                      placeholder="2020"
+                      className="h-10"
+                      value={field.value ?? ""}
+                      onChange={(e) => {
+                        const d = e.target.value.replace(/\D/g, "").slice(0, 4);
+                        field.onChange(d ? Number(d) : null);
+                      }}
+                      onBlur={field.onBlur}
+                    />
+                  )}
+                />
+              </Campo>
+              <Campo
+                label="Valor FIPE"
+                erro={erros.valor_fipe_centavos?.message}
+                dica={refFipe ? `FIPE ${refFipe}` : undefined}
+              >
+                <Controller
+                  control={form.control}
+                  name="valor_fipe_centavos"
+                  render={({ field }) => (
+                    <InputDinheiro
+                      className="h-10"
+                      placeholder={formatarCentavos(0)}
+                      valor={field.value ?? null}
+                      aoMudar={(v) => field.onChange(v ?? undefined)}
+                      onBlur={field.onBlur}
+                    />
+                  )}
+                />
+              </Campo>
+            </div>
+          )}
+
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Campo label="Marca" erro={erros.veiculo_marca?.message}>
-              <Input placeholder="Ex.: Hyundai" className="h-10" {...form.register("veiculo_marca")} />
-            </Campo>
-            <Campo label="Modelo" erro={erros.veiculo_modelo?.message} className="lg:col-span-2">
-              <Input placeholder="Como está na FIPE" className="h-10" {...form.register("veiculo_modelo")} />
-            </Campo>
-            <Campo label="Ano do modelo" erro={erros.veiculo_ano?.message}>
-              <Controller
-                control={form.control}
-                name="veiculo_ano"
-                render={({ field }) => (
-                  <Input
-                    inputMode="numeric"
-                    placeholder="2020"
-                    className="h-10"
-                    value={field.value ?? ""}
-                    onChange={(e) => {
-                      const d = e.target.value.replace(/\D/g, "").slice(0, 4);
-                      field.onChange(d ? Number(d) : null);
-                    }}
-                    onBlur={field.onBlur}
-                  />
-                )}
-              />
-            </Campo>
-            <Campo
-              label="Valor FIPE"
-              erro={erros.valor_fipe_centavos?.message}
-              dica={refFipe ? `FIPE ${refFipe}` : undefined}
-            >
-              <Controller
-                control={form.control}
-                name="valor_fipe_centavos"
-                render={({ field }) => (
-                  <InputDinheiro
-                    className="h-10"
-                    placeholder={formatarCentavos(0)}
-                    valor={field.value ?? null}
-                    aoMudar={(v) => field.onChange(v ?? undefined)}
-                    onBlur={field.onBlur}
-                  />
-                )}
-              />
-            </Campo>
             <Campo label="Placa" erro={erros.veiculo_placa?.message} dica="Opcional">
               <Input
                 placeholder="ABC1D23"
@@ -355,6 +383,8 @@ export function FormNegociacao({
           </div>
         </div>
       </Secao>
+
+      <AvisoClienteRepetido celular={celularV ?? ""} placa={placaV ?? ""} ignorar={negociacaoId} admin={admin} />
 
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         {editando ? (

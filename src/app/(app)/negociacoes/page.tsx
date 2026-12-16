@@ -10,7 +10,8 @@ import { lerFunil } from "@/lib/funil";
 
 export const metadata: Metadata = { title: "Funil" };
 
-export default async function FunilPage() {
+export default async function FunilPage({ searchParams }: PageProps<"/negociacoes">) {
+  const { vendedor } = await searchParams;
   const usuario = await exigirUsuario();
   const negociacoes = await lerFunil();
 
@@ -27,7 +28,11 @@ export default async function FunilPage() {
         </Button>
       }
     >
-      <QuadroFunil inicial={negociacoes} admin={usuario.papel === "admin"} />
+      <QuadroFunil
+        inicial={negociacoes}
+        admin={usuario.papel === "admin"}
+        vendedorInicial={typeof vendedor === "string" ? vendedor : undefined}
+      />
     </Pagina>
   );
 }

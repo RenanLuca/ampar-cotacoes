@@ -220,11 +220,20 @@ function AbaEtapa({
   );
 }
 
-export function QuadroFunil({ inicial, admin }: { inicial: CartaoFunil[]; admin: boolean }) {
+export function QuadroFunil({
+  inicial,
+  admin,
+  vendedorInicial,
+}: {
+  inicial: CartaoFunil[];
+  admin: boolean;
+  /** Vem do painel "Desempenho por vendedor" (?vendedor=Nome). */
+  vendedorInicial?: string;
+}) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [busca, setBusca] = useState("");
-  const [vendedor, setVendedor] = useState("todos");
+  const [vendedor, setVendedor] = useState(vendedorInicial || "todos");
   const [ativo, setAtivo] = useState<string | null>(null);
   const [perdendo, setPerdendo] = useState<string | null>(null);
   // Etapa visível no celular: começa na primeira que tem negociação.

@@ -12,6 +12,7 @@ import {
   PaperPlaneIcon,
   PlusIcon,
   RocketIcon,
+  UpdateIcon,
 } from "@radix-ui/react-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -92,10 +93,12 @@ function CartaoCotacao({
   c,
   destaque,
   cliente,
+  negociacaoId,
 }: {
   c: CotacaoLista;
   destaque: boolean;
   cliente: { nome: string; celular: string };
+  negociacaoId: string;
 }) {
   const r = c.snapshot.resultado;
   const vencida = c.valida_ate < hojeSP();
@@ -202,7 +205,7 @@ function CartaoCotacao({
       )}
 
       {c.status === "ok" && (
-        <div className="mt-4 border-t pt-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-4">
           <EnviarProposta
             cotacaoId={c.id}
             token={c.token}
@@ -212,6 +215,11 @@ function CartaoCotacao({
             validaAte={formatarData(c.valida_ate)}
             compacto={!destaque}
           />
+          <Button asChild size={destaque ? "default" : "sm"} variant={vencida ? "default" : "ghost"}>
+            <Link href={`/negociacoes/${negociacaoId}/cotar?de=${c.id}`}>
+              <UpdateIcon /> {vencida ? "Renovar proposta" : "Recotar com estes ajustes"}
+            </Link>
+          </Button>
         </div>
       )}
     </article>
@@ -361,6 +369,7 @@ export default async function NegociacaoPage({ params, searchParams }: PageProps
             ) : (
               lista.map((c) => (
                 <CartaoCotacao
+                  negociacaoId={neg.id}
                   key={c.id}
                   c={c}
                   destaque={c.id === novaCotacao}

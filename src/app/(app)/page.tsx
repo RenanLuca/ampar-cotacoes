@@ -12,6 +12,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { EtapaBadge } from "@/components/app/etapa-badge";
+import { DesempenhoVendedores } from "@/components/app/desempenho-vendedores";
 import { Pagina } from "@/components/app/pagina";
 import { Button } from "@/components/ui/button";
 import { exigirUsuario } from "@/lib/auth";
@@ -274,6 +275,8 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
           ))}
         </Lista>
       </div>
+
+      {usuario.papel === "admin" && <DesempenhoVendedores inicioMes={inicioMes} />}
     </Pagina>
   );
 }
