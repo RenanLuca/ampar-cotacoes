@@ -4,6 +4,8 @@
 
 **App publicado:** https://teste-liga-iota.vercel.app
 
+**Manual de como cotar (com as telas):** [docs/manual.md](docs/manual.md)
+
 | Perfil | Login | O que vê |
 |---|---|---|
 | Administrador | `avaliacao.admin@ampar.app` | tudo, mais a Configuração (tabelas, planos, usuários e a Conferência dos 10 casos) |
