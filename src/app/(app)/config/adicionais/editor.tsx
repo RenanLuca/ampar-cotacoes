@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { excluirAdicional, salvarAdicional } from "@/app/actions/config";
 import { Campo } from "@/components/app/campo";
+import { Paginacao, usePaginacao } from "@/components/app/paginacao";
 import { InputDinheiro } from "@/components/app/input-dinheiro";
 import { Chips } from "@/components/config/chips";
 import { BotaoExcluir } from "@/components/config/excluir";
@@ -22,6 +23,7 @@ type Adicional = { id: string; nome: string; preco_centavos: number; conflita_co
 
 export function EditorAdicionais({ adicionais }: { adicionais: Adicional[] }) {
   const [editando, setEditando] = useState<Adicional | "novo" | null>(null);
+  const paginacao = usePaginacao(adicionais);
   const [form, setForm] = useState({ nome: "", preco_centavos: 0, conflita_com: [] as string[], aplicarNosPlanos: true });
   const salvar = useAcao(salvarAdicional, { sucesso: "Adicional salvo", aoConcluir: () => setEditando(null) });
   const excluir = useAcao(excluirAdicional, { sucesso: "Adicional excluído" });
@@ -56,7 +58,7 @@ export function EditorAdicionais({ adicionais }: { adicionais: Adicional[] }) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {adicionais.map((a) => (
+            {paginacao.visiveis.map((a) => (
               <TableRow key={a.id}>
                 <TableCell className="pl-4 font-medium">{a.nome}</TableCell>
                 <TableCell className="tabular text-right">{a.preco_centavos ? `+ ${formatarCentavos(a.preco_centavos)}` : "Grátis"}</TableCell>
@@ -89,6 +91,9 @@ export function EditorAdicionais({ adicionais }: { adicionais: Adicional[] }) {
             ))}
           </TableBody>
         </Table>
+      </div>
+      <div className="mt-3">
+        <Paginacao {...paginacao} rotulo="adicionais" aoMudar={paginacao.setPagina} />
       </div>
 
       <Dialog open={editando !== null} onOpenChange={(v) => !v && setEditando(null)}>

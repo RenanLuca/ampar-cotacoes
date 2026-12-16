@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { excluirBase, salvarBase } from "@/app/actions/config";
 import { Campo } from "@/components/app/campo";
+import { Paginacao, usePaginacao } from "@/components/app/paginacao";
 import { Chips } from "@/components/config/chips";
 import { BotaoExcluir } from "@/components/config/excluir";
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +21,7 @@ type Base = { id: string; nome: string; publico: "interno" | "externo"; regionai
 
 export function EditorBases({ bases, regionais }: { bases: Base[]; regionais: { id: string; nome: string }[] }) {
   const [editando, setEditando] = useState<Base | "nova" | null>(null);
+  const paginacao = usePaginacao(bases);
   const [form, setForm] = useState({ nome: "", publico: "interno" as Base["publico"], regionais: [] as string[] });
   const salvar = useAcao(salvarBase, { sucesso: "Base salva", aoConcluir: () => setEditando(null) });
   const excluir = useAcao(excluirBase, { sucesso: "Base excluída" });
@@ -49,7 +51,7 @@ export function EditorBases({ bases, regionais }: { bases: Base[]; regionais: { 
             </TableRow>
           </TableHeader>
           <TableBody>
-            {bases.map((b) => (
+            {paginacao.visiveis.map((b) => (
               <TableRow key={b.id}>
                 <TableCell className="pl-4">
                   <p className="font-medium">{b.nome}</p>
@@ -88,6 +90,9 @@ export function EditorBases({ bases, regionais }: { bases: Base[]; regionais: { 
             ))}
           </TableBody>
         </Table>
+      </div>
+      <div className="mt-3">
+        <Paginacao {...paginacao} rotulo="bases" aoMudar={paginacao.setPagina} />
       </div>
 
       <Dialog open={editando !== null} onOpenChange={(v) => !v && setEditando(null)}>

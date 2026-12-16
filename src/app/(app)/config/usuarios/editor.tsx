@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { criarUsuario, editarUsuario } from "@/app/actions/usuarios";
 import { Campo } from "@/components/app/campo";
+import { Paginacao, usePaginacao } from "@/components/app/paginacao";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -46,6 +47,7 @@ export function EditorUsuarios({
   euId: string;
 }) {
   const [editando, setEditando] = useState<Usuario | "novo" | null>(null);
+  const paginacao = usePaginacao(usuarios);
   const [form, setForm] = useState<Form>({ nome: "", email: "", senha: "", papel: "vendedor", base_id: null, whatsapp: "", ativo: true });
   const criar = useAcao(criarUsuario, { sucesso: "Usuário criado", aoConcluir: () => setEditando(null) });
   const editar = useAcao(editarUsuario, { sucesso: "Usuário salvo", aoConcluir: () => setEditando(null) });
@@ -87,7 +89,7 @@ export function EditorUsuarios({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {usuarios.map((u) => (
+            {paginacao.visiveis.map((u) => (
               <TableRow key={u.id} className={u.ativo ? "" : "opacity-60"}>
                 <TableCell className="pl-4">
                   <p className="font-medium">
@@ -114,6 +116,9 @@ export function EditorUsuarios({
             ))}
           </TableBody>
         </Table>
+      </div>
+      <div className="mt-3">
+        <Paginacao {...paginacao} rotulo="usuários" aoMudar={paginacao.setPagina} />
       </div>
 
       <Dialog open={editando !== null} onOpenChange={(v) => !v && setEditando(null)}>

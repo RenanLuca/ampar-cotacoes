@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import { excluirServico, salvarServico } from "@/app/actions/config";
 import { Campo } from "@/components/app/campo";
+import { Paginacao, usePaginacao } from "@/components/app/paginacao";
 import { BotaoExcluir } from "@/components/config/excluir";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ type Servico = { id: string; nome: string; tipo: string; planos: number };
 
 export function EditorServicos({ servicos }: { servicos: Servico[] }) {
   const [busca, setBusca] = useState("");
+  const [tipoFiltro, setTipoFiltro] = useState("todos");
   const [editando, setEditando] = useState<Servico | "novo" | null>(null);
   const [form, setForm] = useState({ nome: "", tipo: "beneficio" });
   const salvar = useAcao(salvarServico, { sucesso: "Serviço salvo", aoConcluir: () => setEditando(null) });
@@ -28,8 +30,13 @@ export function EditorServicos({ servicos }: { servicos: Servico[] }) {
 
   const filtrados = useMemo(() => {
     const t = normalizar(busca);
-    return servicos.filter((s) => !t || normalizar(`${s.nome} ${NOME_TIPO_SERVICO[s.tipo] ?? s.tipo}`).includes(t));
-  }, [servicos, busca]);
+    return servicos.filter(
+      (s) =>
+        (tipoFiltro === "todos" || s.tipo === tipoFiltro) &&
+        (!t || normalizar(`${s.nome} ${NOME_TIPO_SERVICO[s.tipo] ?? s.tipo}`).includes(t)),
+    );
+  }, [servicos, busca, tipoFiltro]);
+  const paginacao = usePaginacao(filtrados);
 
   function abrir(s: Servico | "novo") {
     setEditando(s);
@@ -39,9 +46,38 @@ export function EditorServicos({ servicos }: { servicos: Servico[] }) {
   return (
     <>
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:justify-between">
-        <div className="relative sm:w-80">
-          <MagnifyingGlassIcon className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground" />
-          <Input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar serviço" className="pl-9" />
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="relative sm:w-80">
+            <MagnifyingGlassIcon className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={busca}
+              onChange={(e) => {
+                setBusca(e.target.value);
+                paginacao.setPagina(1);
+              }}
+              placeholder="Buscar serviço"
+              className="pl-9"
+            />
+          </div>
+          <Select
+            value={tipoFiltro}
+            onValueChange={(v) => {
+              setTipoFiltro(v);
+              paginacao.setPagina(1);
+            }}
+          >
+            <SelectTrigger className="w-full sm:w-48" aria-label="Filtrar por tipo">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="todos">Todos os tipos</SelectItem>
+              {TIPOS_SERVICO.map((t) => (
+                <SelectItem key={t.id} value={t.id}>
+                  {t.nome}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <Button onClick={() => abrir("novo")}>
           <PlusIcon /> Novo serviço
@@ -58,7 +94,14 @@ export function EditorServicos({ servicos }: { servicos: Servico[] }) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtrados.map((s) => (
+            {paginacao.visiveis.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={4} className="py-10 text-center text-muted-foreground">
+                  Nenhum serviço com esses filtros.
+                </TableCell>
+              </TableRow>
+            )}
+            {paginacao.visiveis.map((s) => (
               <TableRow key={s.id}>
                 <TableCell className="max-w-lg whitespace-normal pl-4 font-medium">{s.nome}</TableCell>
                 <TableCell>
@@ -89,6 +132,9 @@ export function EditorServicos({ servicos }: { servicos: Servico[] }) {
             ))}
           </TableBody>
         </Table>
+      </div>
+      <div className="mt-3">
+        <Paginacao {...paginacao} rotulo="serviços" aoMudar={paginacao.setPagina} />
       </div>
 
       <Dialog open={editando !== null} onOpenChange={(v) => !v && setEditando(null)}>
