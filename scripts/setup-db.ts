@@ -191,7 +191,7 @@ const USUARIOS: UsuarioTeste[] = [
 ];
 
 async function criarUsuarios() {
-  const supabase = createClient(exigir("NEXT_PUBLIC_SUPABASE_URL"), exigir("SUPABASE_SERVICE_ROLE_KEY"), {
+  const supabase = createClient(exigir("NEXT_PUBLIC_SUPABASE_URL").replace(/^(https?:\/\/[^/]+).*$/, "$1"), exigir("SUPABASE_SERVICE_ROLE_KEY"), {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 

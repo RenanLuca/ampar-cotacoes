@@ -35,7 +35,9 @@ export const obterUsuario = cache(async (): Promise<Usuario | null> => {
 
 export async function exigirUsuario(): Promise<Usuario> {
   const usuario = await obterUsuario();
-  if (!usuario) redirect("/login");
+  // Sem sessão, o proxy já mandou pro login. Com sessão mas sem perfil ativo (desativado pelo
+  // admin ou conta criada fora do sistema), a sessão é encerrada para não voltar em loop.
+  if (!usuario) redirect("/sair?motivo=inativo");
   return usuario;
 }
 

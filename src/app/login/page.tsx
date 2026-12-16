@@ -7,7 +7,7 @@ import { FormLogin } from "./form-login";
 export const metadata: Metadata = { title: "Entrar" };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
-  const { voltar } = await searchParams;
+  const { voltar, motivo } = await searchParams;
 
   return (
     <main className="grid min-h-svh lg:grid-cols-[1.1fr_1fr]">
@@ -39,6 +39,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             <h2 className="text-2xl font-semibold">Entrar</h2>
             <p className="text-sm text-muted-foreground">Use o acesso que o administrador criou para você.</p>
           </div>
+          {motivo === "inativo" && (
+            <p role="alert" className="rounded-xl border border-amber-300 bg-ambar-claro px-4 py-3 text-sm text-amber-950">
+              Seu acesso não está ativo. Fale com o administrador.
+            </p>
+          )}
           <FormLogin voltar={typeof voltar === "string" ? voltar : undefined} />
         </div>
       </section>

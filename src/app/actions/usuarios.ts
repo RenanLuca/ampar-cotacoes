@@ -41,7 +41,13 @@ export async function criarUsuario(args: z.input<typeof schemaUsuario>): Promise
 
   const { error: e } = await admin
     .from("profiles")
-    .update({ nome: p.data.nome, papel: p.data.papel, base_id: p.data.base_id, whatsapp: p.data.whatsapp || null })
+    .update({
+      nome: p.data.nome,
+      papel: p.data.papel,
+      base_id: p.data.base_id,
+      whatsapp: p.data.whatsapp || null,
+      ativo: true,
+    })
     .eq("id", data.user.id);
   if (e) return falha(mensagemDoBanco(e, "Usuário criado, mas não foi possível salvar o perfil"));
 
@@ -87,8 +93,8 @@ export async function editarUsuario(args: z.input<typeof schemaEdicao>): Promise
     const { error: e } = await admin.auth.admin.updateUserById(p.data.id, { password: p.data.senha });
     if (e) return falha(`Perfil salvo, mas a senha não foi trocada: ${e.message}`);
   }
-  // Usuário desativado perde a sessão na próxima requisição (o perfil inativo bloqueia o acesso).
-  if (!p.data.ativo) await admin.auth.admin.signOut(p.data.id).catch(() => undefined);
+  // Usuário desativado perde o acesso na próxima requisição: as páginas, as actions e o RLS
+  // conferem o perfil ativo a cada chamada.
 
   revalidatePath("/config/usuarios");
   return { ok: true };
