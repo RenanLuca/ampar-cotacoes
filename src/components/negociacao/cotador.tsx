@@ -88,10 +88,12 @@ function CartaoPlano({
   return (
     <article
       className={cn(
-        "relative flex flex-col rounded-2xl border bg-card p-5 shadow-xs transition-all",
+        "relative flex flex-col overflow-hidden rounded-2xl border bg-card p-5 shadow-xs transition-all",
         escolhido ? "border-marca ring-2 ring-marca/25" : "hover:border-marca/40",
       )}
     >
+      {/* Faixa no topo do cartão: coral no plano escolhido */}
+      <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-1", escolhido ? "bg-destaque" : "bg-marca/15")} />
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-xl font-semibold">{plano.nome}</h3>

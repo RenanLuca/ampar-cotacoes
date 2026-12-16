@@ -209,7 +209,7 @@ export function EditorFaixas({
             <div className="overflow-x-auto rounded-2xl border bg-card shadow-xs">
               <table className="w-full min-w-[900px] text-sm">
                 <thead>
-                  <tr className="border-b bg-muted/50 text-left text-xs text-muted-foreground">
+                  <tr className="border-b bg-secondary/70 text-left text-xs text-muted-foreground">
                     <th className="p-2 pl-3 font-medium">FIPE de</th>
                     <th className="p-2 font-medium">FIPE até</th>
                     {planosDoTipo.map((p) => (

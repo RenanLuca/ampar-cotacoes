@@ -14,6 +14,7 @@
   --color-marca-escura: var(--marca-escura);
   --color-destaque: var(--destaque);
   --color-destaque-claro: var(--destaque-claro);
+  --color-destaque-escuro: var(--destaque-escuro);
   --color-ambar: var(--ambar);
   --color-ambar-claro: var(--ambar-claro);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -79,6 +80,7 @@
   --marca-escura: oklch(0.229 0.048 264);
   --destaque: oklch(0.729 0.17 35);
   --destaque-claro: oklch(0.95 0.026 38);
+  --destaque-escuro: oklch(0.56 0.16 35);
   --ambar: oklch(0.8 0.145 72);
   --ambar-claro: oklch(0.96 0.045 85);
   --chart-1: oklch(0.34 0.07 264);

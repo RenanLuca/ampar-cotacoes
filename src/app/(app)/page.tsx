@@ -25,24 +25,44 @@ export const metadata: Metadata = { title: "Início" };
 
 const ABERTAS = ["novo_lead", "cotacao", "em_negociacao"];
 
+/** Tons leves para os ícones: dão cor à tela sem pesar. */
+const TONS = {
+  marca: "bg-secondary text-marca",
+  destaque: "bg-destaque-claro text-destaque-escuro",
+  ceu: "bg-sky-50 text-sky-700",
+  verde: "bg-emerald-50 text-emerald-700",
+  ambar: "bg-ambar-claro text-amber-700",
+} as const;
+type Tom = keyof typeof TONS;
+
+function IconeTom({ icone: Icone, tom }: { icone: React.ComponentType<{ className?: string }>; tom: Tom }) {
+  return (
+    <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${TONS[tom]}`}>
+      <Icone className="size-4" />
+    </span>
+  );
+}
+
 function Indicador({
   rotulo,
   valor,
   detalhe,
-  icone: Icone,
+  icone,
+  tom,
   href,
 }: {
   rotulo: string;
   valor: React.ReactNode;
   detalhe?: string;
   icone: React.ComponentType<{ className?: string }>;
+  tom: Tom;
   href?: string;
 }) {
   const conteudo = (
     <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border bg-card p-5 shadow-xs transition-colors hover:border-marca/40">
-      <div className="flex items-center justify-between text-muted-foreground">
+      <div className="flex items-center justify-between gap-2 text-muted-foreground">
         <span className="text-sm">{rotulo}</span>
-        <Icone className="size-4" />
+        <IconeTom icone={icone} tom={tom} />
       </div>
       <div>
         <p className="tabular font-heading text-3xl font-semibold">{valor}</p>
@@ -57,18 +77,25 @@ function Lista({
   titulo,
   descricao,
   vazio,
+  icone,
+  tom,
   children,
 }: {
   titulo: string;
   descricao: string;
   vazio: string;
+  icone: React.ComponentType<{ className?: string }>;
+  tom: Tom;
   children: React.ReactNode[];
 }) {
   return (
     <section className="rounded-2xl border bg-card shadow-xs">
-      <header className="border-b px-5 py-4">
-        <h2 className="font-semibold">{titulo}</h2>
-        <p className="text-xs text-muted-foreground">{descricao}</p>
+      <header className="flex items-center gap-3 border-b px-5 py-4">
+        <IconeTom icone={icone} tom={tom} />
+        <div>
+          <h2 className="font-semibold">{titulo}</h2>
+          <p className="text-xs text-muted-foreground">{descricao}</p>
+        </div>
       </header>
       {children.length ? (
         <ul className="divide-y">{children}</ul>
@@ -155,14 +182,15 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicador rotulo="Negociações abertas" valor={abertas} icone={PersonIcon} href="/negociacoes" />
-        <Indicador rotulo="Cotações" valor={cotacoes7} detalhe="nos últimos 7 dias" icone={FileTextIcon} href="/cotacoes" />
-        <Indicador rotulo="Propostas enviadas" valor={enviadas7} detalhe="nos últimos 7 dias" icone={PaperPlaneIcon} />
+        <Indicador rotulo="Negociações abertas" valor={abertas} icone={PersonIcon} tom="marca" href="/negociacoes" />
+        <Indicador rotulo="Cotações" valor={cotacoes7} detalhe="nos últimos 7 dias" icone={FileTextIcon} tom="ceu" href="/cotacoes" />
+        <Indicador rotulo="Propostas enviadas" valor={enviadas7} detalhe="nos últimos 7 dias" icone={PaperPlaneIcon} tom="destaque" />
         <Indicador
           rotulo="Vendas no mês"
           valor={vendasMes}
           detalhe={fechadas ? `${Math.round((vendas / fechadas) * 100)}% de conversão nas fechadas` : "Nenhuma fechada ainda"}
           icone={CheckCircledIcon}
+          tom="verde"
         />
       </div>
 
@@ -171,13 +199,15 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
           titulo="Abriram a proposta"
           descricao="Hora boa para chamar no WhatsApp."
           vazio="Nenhum cliente abriu uma proposta ainda."
+          icone={EyeOpenIcon}
+          tom="destaque"
         >
           {(vistas.data ?? []).map((c) => {
             const n = c.negociacoes as unknown as Neg;
             return (
               <li key={c.id}>
                 <Link href={`/negociacoes/${n.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-muted/50">
-                  <EyeOpenIcon className="shrink-0 text-marca" />
+                  <EyeOpenIcon className="shrink-0 text-destaque-escuro" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{n.cliente_nome}</p>
                     <p className="text-xs text-muted-foreground">
@@ -197,6 +227,8 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
           titulo="Propostas vencendo"
           descricao="Vencem nos próximos 2 dias."
           vazio="Nenhuma proposta vencendo."
+          icone={ClockIcon}
+          tom="ambar"
         >
           {(vencendo.data ?? []).map((c) => {
             const n = c.negociacoes as unknown as Neg;
@@ -217,7 +249,13 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
           })}
         </Lista>
 
-        <Lista titulo="Leads sem cotação" descricao="Os mais antigos primeiro." vazio="Todos os leads já foram cotados.">
+        <Lista
+          titulo="Leads sem cotação"
+          descricao="Os mais antigos primeiro."
+          vazio="Todos os leads já foram cotados."
+          icone={PersonIcon}
+          tom="marca"
+        >
           {(leads.data ?? []).map((n) => (
             <li key={n.id}>
               <Link href={`/negociacoes/${n.id}/cotar`} className="flex items-center gap-3 px-5 py-3 hover:bg-muted/50">

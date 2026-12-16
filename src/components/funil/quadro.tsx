@@ -154,12 +154,14 @@ function Coluna({
     <section
       ref={setNodeRef}
       className={cn(
-        "shrink-0 flex-col rounded-2xl bg-muted/70 p-2.5 transition-colors sm:flex sm:w-64 sm:snap-start 2xl:w-auto 2xl:min-w-0 2xl:flex-1",
+        "relative shrink-0 flex-col overflow-hidden rounded-2xl bg-muted/70 p-2.5 transition-colors sm:flex sm:w-64 sm:snap-start 2xl:w-auto 2xl:min-w-0 2xl:flex-1",
         noCelular ? "flex w-full" : "hidden",
         isOver && "bg-secondary ring-2 ring-marca/30",
       )}
       aria-label={etapa.nome}
     >
+      {/* Faixa fina na cor da etapa, no topo da coluna */}
+      <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-1", etapa.ponto)} />
       <header className="px-1.5 pt-1 pb-3">
         <div className="flex items-center gap-2">
           <span className={cn("size-2 shrink-0 rounded-full", etapa.ponto)} />

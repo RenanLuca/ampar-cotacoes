@@ -23,6 +23,7 @@ export function Pagina({
       {voltar && <div className="no-print mb-3">{voltar}</div>}
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-8">
         <div className="min-w-0 space-y-1">
+          <span aria-hidden="true" className="mb-3 block h-1 w-8 rounded-full bg-destaque" />
           <h1 className="text-2xl font-semibold sm:text-3xl">{titulo}</h1>
           {descricao && <p className="text-sm text-muted-foreground sm:text-base">{descricao}</p>}
         </div>
@@ -46,7 +47,7 @@ export function Vazio({
 }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed bg-card/50 px-6 py-14 text-center">
-      {icone && <div className="text-muted-foreground [&_svg]:size-8">{icone}</div>}
+      {icone && <div className="grid size-14 place-items-center rounded-full bg-secondary text-marca [&_svg]:size-6">{icone}</div>}
       <div className="space-y-1">
         <p className="font-medium">{titulo}</p>
         {descricao && <p className="max-w-sm text-sm text-muted-foreground">{descricao}</p>}

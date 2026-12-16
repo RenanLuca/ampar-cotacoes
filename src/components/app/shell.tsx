@@ -84,7 +84,14 @@ export function Shell({ usuario, children }: { usuario: UsuarioShell; children: 
             </SheetContent>
           </Sheet>
         </header>
-        <main className="flex-1">{children}</main>
+        <main className="relative flex-1">
+          {/* Um véu bem leve de cor no topo de cada tela, para o fundo não ficar todo branco */}
+          <div
+            aria-hidden="true"
+            className="no-print pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(55%_90%_at_100%_0%,var(--destaque-claro),transparent),linear-gradient(to_bottom,var(--secondary),transparent)]"
+          />
+          <div className="relative">{children}</div>
+        </main>
       </div>
     </div>
   );
