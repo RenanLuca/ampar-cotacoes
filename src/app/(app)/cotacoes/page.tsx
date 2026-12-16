@@ -154,9 +154,9 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
         ) : (
           <>
             {/* Celular, tablet e notebook com menu: cartões (a tabela só entra quando cabe inteira) */}
-            <ul className="grid gap-2 md:grid-cols-2 xl:hidden">
+            <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:hidden">
               {linhas.map((c) => (
-                <li key={c.id} className="rounded-xl border bg-card p-4 shadow-xs">
+                <li key={c.id} className="min-w-0 rounded-xl border bg-card p-4 shadow-xs">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <Link href={`/negociacoes/${c.negociacoes.id}`} className="font-medium">
@@ -166,7 +166,9 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
                         nº {formatarNumero(c.numero)} · {c.negociacoes.veiculo_marca} {c.negociacoes.veiculo_modelo}
                       </p>
                     </div>
-                    <Situacao c={c} />
+                    <div className="max-w-[45%] shrink-0 text-right">
+                      <Situacao c={c} />
+                    </div>
                   </div>
                   <div className="mt-3 flex items-center justify-between text-sm">
                     <span className="tabular">
