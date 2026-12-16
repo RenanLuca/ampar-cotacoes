@@ -1,7 +1,7 @@
 import { LightningBoltIcon, PaperPlaneIcon, PersonIcon } from "@radix-ui/react-icons";
 import type { Metadata } from "next";
 
-import { ARCO_G, Logo } from "@/components/marca/logo";
+import { ESCUDO, Logo } from "@/components/marca/logo";
 
 import { FormLogin } from "./form-login";
 
@@ -25,9 +25,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           aria-hidden="true"
           className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]"
         />
-        {/* O "G" da marca, grande, saindo pela borda */}
-        <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute -right-40 -bottom-44 size-[640px] opacity-[0.14]">
-          <path d={ARCO_G} fill="none" stroke="var(--ambar)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        {/* O escudo da marca, grande, saindo pela borda */}
+        <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute -right-28 -bottom-40 size-[420px] opacity-[0.14]">
+          <path d={ESCUDO} fill="none" stroke="var(--ambar)" strokeWidth="1.2" strokeLinejoin="round" />
         </svg>
         <div aria-hidden="true" className="absolute -top-32 -left-32 size-96 rounded-full bg-marca/40 blur-3xl" />
 
@@ -66,7 +66,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         {/* No celular, a marca vem numa faixa no topo */}
         <div className="relative overflow-hidden bg-marca-escura px-6 pt-8 pb-14 text-white lg:hidden">
           <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute -right-16 -bottom-24 size-64 opacity-[0.16]">
-            <path d={ARCO_G} fill="none" stroke="var(--ambar)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={ESCUDO} fill="none" stroke="var(--ambar)" strokeWidth="1.2" strokeLinejoin="round" />
           </svg>
           <Logo claro className="relative" />
           <p className="relative mt-6 max-w-xs text-2xl font-semibold leading-tight">

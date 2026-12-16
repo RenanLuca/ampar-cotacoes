@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
-import { ARCO_G, LogoMarca } from "@/components/marca/logo";
+import { ESCUDO, LogoMarca } from "@/components/marca/logo";
 import { IconeWhatsApp } from "@/components/negociacao/icone-whatsapp";
 import { Button } from "@/components/ui/button";
 import { formatarCentavos } from "@/lib/cotacao/dinheiro";
@@ -106,7 +106,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
         {/* Cabeçalho */}
         <header className="relative overflow-hidden bg-marca-escura px-6 py-7 text-white sm:px-10 sm:py-9">
           <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute -top-16 -right-16 size-72 opacity-[0.12]">
-            <path d={ARCO_G} fill="none" stroke="var(--ambar)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={ESCUDO} fill="none" stroke="var(--ambar)" strokeWidth="1.6" strokeLinejoin="round" />
           </svg>
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-center gap-3">

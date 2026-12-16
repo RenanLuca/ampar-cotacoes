@@ -1,4 +1,4 @@
-import { ARCO_G, ESCUDO } from "./logo";
+import { CARRO, COR_MARCA, ESCUDO, FAROIS, PARA_BRISA } from "./logo";
 
 // Imagem do cartão de prévia (WhatsApp, redes), desenhada com o ImageResponse do next/og.
 // Só estilos em linha e flexbox: é o que o gerador de imagem entende.
@@ -44,7 +44,9 @@ function Escudo({ tamanho }: { tamanho: number }) {
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 40 40">
       <path d={ESCUDO} fill={COR.marca} stroke="rgba(255,255,255,0.3)" strokeWidth="1.2" />
-      <path d={ARCO_G} fill="none" stroke={COR.ambar} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={CARRO} fill={COR_MARCA.carro} />
+      <path d={PARA_BRISA} fill={COR.marca} />
+      <path d={FAROIS} fill={COR.ambar} />
     </svg>
   );
 }
@@ -74,14 +76,14 @@ export function CartaoCompartilhar({ dados }: { dados?: DadosCartao }) {
         fontFamily: "Bricolage, sans-serif",
       }}
     >
-      {/* O "G" grande, saindo pela borda */}
+      {/* O escudo grande, saindo pela borda */}
       <svg
         width={620}
         height={620}
         viewBox="0 0 40 40"
-        style={{ position: "absolute", right: -150, bottom: -190, opacity: 0.16 }}
+        style={{ position: "absolute", right: -250, bottom: -290, opacity: 0.16 }}
       >
-        <path d={ARCO_G} fill="none" stroke={COR.ambar} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={ESCUDO} fill="none" stroke={COR.ambar} strokeWidth="1.2" strokeLinejoin="round" />
       </svg>
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
