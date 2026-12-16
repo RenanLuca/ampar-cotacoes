@@ -15,7 +15,9 @@ export function formatarDataHora(iso: string | null | undefined): string {
 
 export function tempoAtras(iso: string | null | undefined): string {
   if (!iso) return "";
-  return formatDistanceToNow(parseISO(iso), { addSuffix: true, locale: ptBR });
+  // O relógio do banco pode estar uns segundos à frente: nunca mostra "em 1 minuto" pro passado.
+  const data = new Date(Math.min(parseISO(iso).getTime(), Date.now()));
+  return formatDistanceToNow(data, { addSuffix: true, locale: ptBR });
 }
 
 /** Data de hoje no fuso de São Paulo, em AAAA-MM-DD. */

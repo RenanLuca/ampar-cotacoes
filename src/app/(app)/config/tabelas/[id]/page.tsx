@@ -47,9 +47,9 @@ export default async function TabelaPage({ params }: PageProps<"/config/tabelas/
     ),
   }));
 
-  // Categorias com faixas primeiro; as sem faixa (van, caminhão) por último.
-  const comFaixa = new Set(lista.map((f) => f.categoria_id));
-  const ordenadas = [...(categorias ?? [])].sort((a, b) => Number(comFaixa.has(b.id)) - Number(comFaixa.has(a.id)));
+  // As categorias com mais faixas primeiro (carro costuma ser a mais usada); sem faixa por último.
+  const faixasPorCategoria = (id: string) => lista.filter((f) => f.categoria_id === id).length;
+  const ordenadas = [...(categorias ?? [])].sort((a, b) => faixasPorCategoria(b.id) - faixasPorCategoria(a.id));
 
   return (
     <Pagina

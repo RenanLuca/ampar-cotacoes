@@ -83,7 +83,7 @@ function Dado({ rotulo, children }: { rotulo: string; children: React.ReactNode 
   return (
     <div className="min-w-0">
       <dt className="text-xs text-muted-foreground">{rotulo}</dt>
-      <dd className="truncate text-sm font-medium">{children}</dd>
+      <dd className="text-sm font-medium break-words">{children}</dd>
     </div>
   );
 }
@@ -112,7 +112,10 @@ function CartaoCotacao({
     >
       {destaque && (
         <div className="-mx-5 -mt-5 mb-4 flex items-center gap-2 rounded-t-2xl bg-marca px-5 py-2.5 text-sm text-white">
-          <CheckCircledIcon /> Cotação gerada. Agora envie a proposta para o cliente.
+          <CheckCircledIcon />{" "}
+          {r.status === "ok"
+            ? "Cotação gerada. Agora envie a proposta para o cliente."
+            : "Cotação registrada fora da tabela, com o motivo no histórico."}
         </div>
       )}
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -156,7 +159,7 @@ function CartaoCotacao({
       </div>
 
       {r.status === "ok" && (
-        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-2 @md:grid-cols-2 @3xl:grid-cols-3">
           {planos.map((p) => (
             <div
               key={p.plano}
@@ -175,7 +178,7 @@ function CartaoCotacao({
               </p>
               <p className="tabular text-xs text-muted-foreground">
                 Adesão {formatarCentavos(p.adesao_final_centavos)}
-                {p.adicionais_marcados.length > 0 && ` · ${p.adicionais_marcados.length} adicional(is)`}
+                {p.adicionais_marcados.length > 0 && ` · ${p.adicionais_marcados.length} ${p.adicionais_marcados.length === 1 ? "adicional" : "adicionais"}`}
                 {p.cupom_pct ? ` · cupom ${p.cupom_pct}%` : ""}
               </p>
             </div>
@@ -195,7 +198,7 @@ function CartaoCotacao({
       )}
 
       {r.status === "fora_da_tabela" && (
-        <p className="mt-3 text-sm text-muted-foreground">{r.mensagem}. Nenhum plano disponível para esse veículo.</p>
+        <p className="mt-3 text-sm text-muted-foreground">{r.mensagem}. Não há proposta para enviar; corrija os dados do veículo e cote de novo se algo estiver errado.</p>
       )}
 
       {c.status === "ok" && (
@@ -296,8 +299,8 @@ export default async function NegociacaoPage({ params, searchParams }: PageProps
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="min-w-0 space-y-6">
-          <section className="grid gap-4 rounded-2xl border bg-card p-5 shadow-xs sm:grid-cols-2">
+        <div className="@container min-w-0 space-y-6">
+          <section className="grid gap-4 rounded-2xl border bg-card p-5 shadow-xs @xl:grid-cols-2">
             <div className="space-y-3">
               <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Cliente</p>
               <dl className="grid grid-cols-2 gap-3">
@@ -326,7 +329,7 @@ export default async function NegociacaoPage({ params, searchParams }: PageProps
                 )}
               </div>
             </div>
-            <div className="space-y-3 sm:border-l sm:pl-5">
+            <div className="space-y-3 border-t pt-4 @xl:border-t-0 @xl:border-l @xl:pt-0 @xl:pl-5">
               <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Veículo</p>
               <p className="text-sm font-medium">
                 {neg.veiculo_marca} {neg.veiculo_modelo}

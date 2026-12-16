@@ -187,7 +187,7 @@ export function EditorFaixas({
 
   return (
     <Tabs defaultValue={categorias[0]?.id}>
-      <TabsList className="flex-wrap">
+      <TabsList className="h-auto flex-wrap">
         {categorias.map((c) => (
           <TabsTrigger key={c.id} value={c.id}>
             {c.nome} <span className="text-muted-foreground">({faixas.filter((f) => f.categoria_id === c.id).length})</span>

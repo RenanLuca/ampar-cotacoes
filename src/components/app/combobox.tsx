@@ -8,6 +8,9 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
+// Busca sem depender de acento: "sao paulo" acha "São Paulo".
+const semAcento = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "");
+
 export type Opcao = { valor: string; rotulo: string };
 
 /** Select pesquisável (Popover + Command), bom para listas grandes como marcas e modelos da FIPE. */
@@ -62,7 +65,7 @@ export function Combobox({
               {opcoes.map((o) => (
                 <CommandItem
                   key={o.valor}
-                  value={`${o.rotulo} ${o.valor}`}
+                  value={`${o.rotulo} ${o.valor} ${semAcento(o.rotulo)}`}
                   onSelect={() => {
                     aoMudar(o.valor, o);
                     setAberto(false);

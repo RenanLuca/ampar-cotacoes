@@ -318,10 +318,10 @@ export function Cotador({
   const escolhido = ok?.planos.find((p) => p.plano === plano);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-      <div className="min-w-0 space-y-5">
+    <div className="grid gap-6 pb-24 lg:grid-cols-[1fr_320px] lg:pb-0">
+      <div className="@container min-w-0 space-y-5">
         {/* Veículo */}
-        <section className="flex flex-col gap-4 rounded-2xl border bg-card p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+        <section className="flex flex-col gap-4 rounded-2xl border bg-card p-5 shadow-xs @md:flex-row @md:items-center @md:justify-between">
           <div className="min-w-0 space-y-1">
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Veículo</p>
             <p className="truncate font-medium">
@@ -409,7 +409,7 @@ export function Cotador({
         )}
 
         {!resultado && consulta.isLoading && (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 @2xl:grid-cols-2">
             <Skeleton className="h-[520px] rounded-2xl" />
             <Skeleton className="h-[520px] rounded-2xl" />
           </div>
@@ -417,12 +417,12 @@ export function Cotador({
 
         {ok && resultado?.status !== "fora_da_tabela" && (
           <>
-            <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs @lg:flex-row @lg:items-center @lg:justify-between">
               <div className="space-y-0.5">
                 <p className="text-sm font-medium">Cupom de desconto</p>
                 <p className="text-xs text-muted-foreground">Vale só para a mensalidade, em todos os planos.</p>
               </div>
-              <div className="inline-flex rounded-xl bg-muted p-1" role="radiogroup" aria-label="Cupom">
+              <div className="inline-flex self-start rounded-xl bg-muted p-1" role="radiogroup" aria-label="Cupom">
                 {CUPONS.map((c) => (
                   <button
                     key={String(c)}
@@ -444,7 +444,7 @@ export function Cotador({
             <div
               className={cn(
                 "grid gap-4 transition-opacity",
-                ok.planos.length > 1 ? "md:grid-cols-2" : "max-w-xl",
+                ok.planos.length > 1 ? "@2xl:grid-cols-2" : "max-w-xl",
                 calculando && "opacity-70",
               )}
             >
@@ -528,6 +528,27 @@ export function Cotador({
           )}
         </div>
       </aside>
+
+      {/* No celular o resumo fica no fim da página: esta barra deixa o botão sempre à mão. */}
+      {ok && resultado?.status !== "fora_da_tabela" && (
+        <div className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t bg-card/95 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs text-muted-foreground">{escolhido ? `Plano ${escolhido.nome}` : `${ok.planos.length} planos na proposta`}</p>
+            <p className="tabular truncate font-semibold">
+              {escolhido
+                ? `${formatarCentavos(escolhido.mensalidade_final_centavos)}/mês`
+                : `a partir de ${formatarCentavos(Math.min(...ok.planos.map((p) => p.mensalidade_final_centavos)))}`}
+            </p>
+          </div>
+          <Button
+            className="h-11 shrink-0"
+            disabled={resultado?.status === "erro" || calculando || gerar.isPending}
+            onClick={gerarAgora}
+          >
+            {gerar.isPending ? "Gerando…" : "Gerar cotação"}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

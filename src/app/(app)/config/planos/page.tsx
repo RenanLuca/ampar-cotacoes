@@ -35,7 +35,7 @@ export default async function PlanosPage() {
         />
       }
     >
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {(planos ?? []).map((p) => {
           const atendidas = (vinculos ?? []).filter((v) => v.plano_id === p.id).map((v) => v.regional_id);
           return (

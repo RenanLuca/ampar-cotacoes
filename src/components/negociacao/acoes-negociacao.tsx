@@ -39,6 +39,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAcao } from "@/hooks/use-acao";
+import { copiarTexto } from "@/lib/copiar";
 import { ETAPAS, MOTIVOS_PERDA, linkWhatsApp, type Etapa } from "@/lib/dominio";
 import type { DadosNegociacao } from "@/lib/schemas";
 
@@ -273,11 +274,10 @@ export function EnviarProposta({
   }
 
   async function copiar() {
-    try {
-      await navigator.clipboard.writeText(url());
+    if (await copiarTexto(url())) {
       toast.success("Link da proposta copiado");
       registrar.mutate(cotacaoId);
-    } catch {
+    } else {
       toast.error("Não foi possível copiar. Abra a proposta e copie o endereço.");
     }
   }

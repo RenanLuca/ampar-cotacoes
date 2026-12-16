@@ -151,18 +151,20 @@ function Coluna({
     <section
       ref={setNodeRef}
       className={cn(
-        "flex w-[82vw] shrink-0 snap-start flex-col rounded-2xl bg-muted/70 p-2.5 transition-colors sm:w-72 lg:w-auto lg:min-w-0 lg:flex-1",
+        "flex w-[82vw] shrink-0 snap-start flex-col rounded-2xl bg-muted/70 p-2.5 transition-colors sm:w-64 2xl:w-auto 2xl:min-w-0 2xl:flex-1",
         isOver && "bg-secondary ring-2 ring-marca/30",
       )}
       aria-label={etapa.nome}
     >
-      <header className="flex items-center justify-between px-1.5 pt-1 pb-3">
+      <header className="px-1.5 pt-1 pb-3">
         <div className="flex items-center gap-2">
-          <span className={cn("size-2 rounded-full", etapa.ponto)} />
-          <h2 className="text-sm font-semibold">{etapa.nome}</h2>
+          <span className={cn("size-2 shrink-0 rounded-full", etapa.ponto)} />
+          <h2 className="truncate text-sm font-semibold">{etapa.nome}</h2>
           <span className="rounded-full bg-card px-2 text-xs text-muted-foreground">{itens.length}</span>
         </div>
-        {total > 0 && <span className="tabular text-xs text-muted-foreground">{formatarCentavos(total)}/mês</span>}
+        <p className="tabular mt-0.5 h-4 pl-4 text-xs text-muted-foreground">
+          {total > 0 ? `${formatarCentavos(total)}/mês` : ""}
+        </p>
       </header>
       <div className="flex min-h-24 flex-1 flex-col gap-2">
         {itens.map((n) => (
@@ -293,12 +295,13 @@ export function QuadroFunil({ inicial, admin }: { inicial: CartaoFunil[]; admin:
         </div>
       ) : (
         <DndContext
+          id="funil"
           sensors={sensores}
           onDragStart={(e: DragStartEvent) => setAtivo(String(e.active.id))}
           onDragEnd={aoSoltar}
           onDragCancel={() => setAtivo(null)}
         >
-          <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:snap-none lg:overflow-visible lg:px-0">
+          <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:snap-none 2xl:mx-0 2xl:overflow-visible 2xl:px-0">
             {ETAPAS.map((etapa) => (
               <Coluna
                 key={etapa.id}

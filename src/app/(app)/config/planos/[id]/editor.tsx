@@ -94,7 +94,7 @@ function EditorRegional({
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-5 @4xl:grid-cols-[1.4fr_1fr]">
         <section className="space-y-3 rounded-2xl border bg-card p-4">
           <h3 className="font-semibold">Serviços incluídos (na ordem da proposta)</h3>
           <ul className="space-y-1.5">
@@ -206,13 +206,13 @@ export function EditorPlano({ plano, regionais, servicos, adicionais, composicoe
   });
 
   return (
-    <div className="space-y-6">
+    <div className="@container space-y-6">
       <section className="space-y-4 rounded-2xl border bg-card p-5 shadow-xs">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-4">
           <Campo label="Nome">
             <Input value={dados.nome} onChange={(e) => setDados({ ...dados, nome: e.target.value })} />
           </Campo>
-          <Campo label="Descrição" className="lg:col-span-2">
+          <Campo label="Descrição" className="@4xl:col-span-2">
             <Input value={dados.descricao} onChange={(e) => setDados({ ...dados, descricao: e.target.value })} />
           </Campo>
           <div className="grid grid-cols-2 gap-3">
@@ -269,7 +269,7 @@ export function EditorPlano({ plano, regionais, servicos, adicionais, composicoe
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Composição por regional</h2>
         <Tabs defaultValue={regionais[0]?.id}>
-          <TabsList className="flex-wrap">
+          <TabsList className="h-auto flex-wrap">
             {regionais.map((r) => (
               <TabsTrigger key={r.id} value={r.id}>
                 {r.nome}

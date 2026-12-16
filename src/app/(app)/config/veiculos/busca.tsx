@@ -23,7 +23,7 @@ export function BuscaVeiculos({
 
   return (
     <form
-      className="grid gap-2 rounded-2xl border bg-card p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-[10rem_9rem_1fr_1fr_auto]"
+      className="grid gap-2 rounded-2xl border bg-card p-4 shadow-xs sm:grid-cols-2 xl:grid-cols-[10rem_9rem_1fr_1fr_auto]"
       onSubmit={(e) => {
         e.preventDefault();
         const p = new URLSearchParams(Object.entries(form).filter(([, v]) => v));

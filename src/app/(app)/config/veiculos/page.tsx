@@ -80,6 +80,11 @@ export default async function VeiculosPage({ searchParams }: PageProps<"/config/
                 A marca existe na lista, mas <strong>{modelo}</strong> não bate com nenhuma família ou versão: fica fora
                 da tabela (não coberto).
               </>
+            ) : linhas.length ? (
+              <>
+                <strong>{marca}</strong> não é a grafia da lista. O motor compara a marca inteira (sem acento e
+                pontuação), como vem da FIPE: use <strong>{linhas[0].marca}</strong>.
+              </>
             ) : (
               <>
                 A marca <strong>{marca}</strong> não está na lista para {tipo}: o veículo fica fora da tabela (não coberto).

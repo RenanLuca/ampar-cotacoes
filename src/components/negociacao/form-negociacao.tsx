@@ -23,6 +23,8 @@ import { cn } from "@/lib/utils";
 
 type Base = { id: string; nome: string };
 
+const OPCOES_UF = UFS.map(([uf, nome]) => ({ valor: uf, rotulo: `${uf} · ${nome}` }));
+
 function Secao({ titulo, descricao, children }: { titulo: string; descricao?: string; children: React.ReactNode }) {
   return (
     <section className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
@@ -317,18 +319,14 @@ export function FormNegociacao({
                 control={form.control}
                 name="uf"
                 render={({ field }) => (
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger className="h-10 w-full" aria-invalid={erros.uf ? true : undefined}>
-                      <SelectValue placeholder="Escolha o estado" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {UFS.map(([uf, nome]) => (
-                        <SelectItem key={uf} value={uf}>
-                          {uf} · {nome}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <Combobox
+                    opcoes={OPCOES_UF}
+                    valor={field.value || null}
+                    aoMudar={(v) => field.onChange(v)}
+                    placeholder="Escolha o estado"
+                    busca="Sigla ou nome do estado"
+                    className={erros.uf ? "border-destructive" : undefined}
+                  />
                 )}
               />
             </Campo>
