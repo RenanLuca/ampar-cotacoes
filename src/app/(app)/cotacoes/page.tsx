@@ -102,6 +102,7 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
   }
   if (validade === "vencidas") consulta = consulta.eq("status", "ok").lt("valida_ate", hoje);
 
+  const filtrando = Boolean(q) || status !== "todas" || validade !== "todas";
   const { data, count } = await consulta;
   const linhas = (data ?? []) as unknown as Linha[];
   const total = count ?? 0;
@@ -127,16 +128,29 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
         <FiltrosHistorico />
 
         {linhas.length === 0 ? (
-          <Vazio
-            icone={<FileTextIcon />}
-            titulo={q || status !== "todas" || validade !== "todas" ? "Nenhuma cotação com esses filtros" : "Nenhuma cotação ainda"}
-            descricao="As cotações aparecem aqui assim que são geradas numa negociação."
-            acao={
-              <Button asChild>
-                <Link href="/negociacoes/nova">Nova negociação</Link>
-              </Button>
-            }
-          />
+          filtrando ? (
+            <Vazio
+              icone={<FileTextIcon />}
+              titulo="Nenhuma cotação com esses filtros"
+              descricao="Mude a busca, a situação ou a validade para ver outras cotações."
+              acao={
+                <Button asChild variant="outline">
+                  <Link href="/cotacoes">Limpar filtros</Link>
+                </Button>
+              }
+            />
+          ) : (
+            <Vazio
+              icone={<FileTextIcon />}
+              titulo="Nenhuma cotação ainda"
+              descricao="As cotações aparecem aqui assim que são geradas numa negociação."
+              acao={
+                <Button asChild>
+                  <Link href="/negociacoes/nova">Nova negociação</Link>
+                </Button>
+              }
+            />
+          )
         ) : (
           <>
             {/* Celular e tablet: cartões */}

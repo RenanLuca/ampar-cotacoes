@@ -24,6 +24,14 @@ export function FiltrosHistorico() {
     iniciar(() => router.replace(`${caminho}?${novo.toString()}`, { scroll: false }));
   }
 
+  // "Limpar filtros" volta para /cotacoes sem parâmetros: a busca digitada também se apaga.
+  const semFiltros = params.size === 0;
+  const [semFiltrosAntes, setSemFiltrosAntes] = useState(semFiltros);
+  if (semFiltros !== semFiltrosAntes) {
+    setSemFiltrosAntes(semFiltros);
+    if (semFiltros) setBusca("");
+  }
+
   useEffect(() => {
     if ((params.get("q") ?? "") !== buscaAtrasada) aplicar("q", buscaAtrasada);
     // eslint-disable-next-line react-hooks/exhaustive-deps
