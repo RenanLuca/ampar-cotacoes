@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Guarida Proteção Veicular · Motor de cotações
 
-## Getting Started
+Sistema de cotação de proteção veicular feito para o teste de Desenvolvedor(a) Full Stack Júnior.
+O vendedor cadastra o cliente e o veículo, cota os planos pelas tabelas de preço reais, gera uma
+cotação (que vira um retrato imutável) e manda ao cliente um link de proposta com cara de documento.
+O administrador mantém as regionais, bases, planos, tabelas e usuários, e confere o motor contra os
+10 casos do `dados.json` sem sair do sistema.
 
-First, run the development server:
+## Stack
+
+| | |
+|---|---|
+| App | Next.js 16 (App Router), React 19, TypeScript strict |
+| Interface | Tailwind v4, shadcn/ui sobre Radix, `@radix-ui/react-icons`, `react-hot-toast` |
+| Dados no cliente | `@tanstack/react-query`, `react-hook-form` + `zod` (o mesmo schema valida no servidor) |
+| Banco e login | Supabase (Postgres, Auth, RLS) via `@supabase/ssr` |
+| Testes | `vitest` (motor contra os 10 casos e testes por regra) |
+
+## Como rodar
+
+Precisa de Node 22+ e de um projeto no Supabase.
 
 ```bash
+npm install
+cp .env.example .env.local   # preencha com os dados do seu projeto Supabase
+npm run db:setup             # cria as tabelas, carrega o dados.json e cria os usuários de teste
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run db:setup` faz tudo pela conexão direta do Postgres (`DATABASE_URL`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. aplica as migrations de `supabase/migrations` (anota as já aplicadas);
+2. carrega regionais, bases, planos, tabelas, faixas e a lista de veículos do `docs/dados.json`
+   (só se o banco estiver vazio; `npm run db:setup -- --recarregar` apaga e carrega de novo, sem tocar
+   nas negociações);
+3. cria os usuários de teste `admin@guarida.app` e `vendedor@guarida.app`. Se as senhas não estiverem
+   no `.env.local` (`SEED_SENHA_ADMIN`, `SEED_SENHA_VENDEDOR`), ele gera senhas e as grava lá.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Variáveis de ambiente
 
-## Learn More
+| Variável | Onde é usada |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | navegador e servidor (públicas por natureza; o RLS protege os dados) |
+| `SUPABASE_SERVICE_ROLE_KEY` | só no servidor (`src/lib/supabase/admin.ts`, com `server-only`): gravar a cotação, criar usuários, ler a lista de veículos |
+| `DATABASE_URL` | só no `db:setup` (não vai para a Vercel) |
 
-To learn more about Next.js, take a look at the following resources:
+Nenhuma chave está no código. `.env*` está no `.gitignore` (menos o `.env.example`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Outros comandos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm test            # motor contra os 10 casos de conferência + testes por regra
+npm run typecheck   # gera os tipos das rotas e roda o tsc
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+### Deploy (Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Importe o repositório na Vercel e cadastre `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+e `SUPABASE_SERVICE_ROLE_KEY`. No Supabase, em Authentication, desligue o cadastro público
+(“Allow new users to sign up”): os acessos são criados pelo administrador em Configuração › Usuários.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Como está organizado
+
+```
+src/
+  lib/cotacao/        o motor (puro: não importa Next nem Supabase)
+    motor.ts          cotar(entrada, fonte): regras R1 a R25 do playbook (R26, o retrato, fica na action)
+    dinheiro.ts       centavos inteiros; divisão com meio centavo pra cima
+    fonte-json.ts     fonte de dados dos testes (lê o dados.json)
+    fonte-supabase.ts fonte de produção (catálogo em cache, invalidado quando a configuração muda)
+    motor.test.ts     os 10 casos + testes por regra
+  app/
+    (app)/            telas internas (login obrigatório)
+      negociacoes/    funil, nova negociação, detalhe, cotador
+      cotacoes/       histórico de cotações geradas
+      config/         configuração (só administrador)
+    p/[token]/        proposta pública (sem login, link com token aleatório)
+    api/cotar/        o motor por HTTP (simulação; aceita uma entrada ou uma lista)
+    api/fipe/         proxy da tabela FIPE para preencher marca, modelo, ano e valor
+    actions/          Server Actions (toda action revalida sessão e papel)
+supabase/migrations/  schema, RLS e funções
+scripts/setup-db.ts   migrations + carga do dados.json + usuários de teste
+```
+
+## Fluxo do vendedor
+
+1. **Nova negociação**: nome e WhatsApp do cliente, veículo pela FIPE (marca, modelo e ano preenchem
+   o valor) ou digitado, estado de circulação.
+2. **Cotador**: os planos aparecem calculados enquanto ele mexe em adicionais, cupom e adesão
+   combinada. Fora da tabela, o motivo aparece em português e a negociação fica registrada.
+3. **Gerar cotação**: o servidor recalcula tudo (não confia no que veio da tela) e grava o resultado
+   completo. A cotação nunca é alterada; se a tabela mudar, gera-se outra.
+4. **Enviar proposta**: WhatsApp com o link pronto ou copiar link. O sistema avisa quando o cliente abre.
+5. **Funil**: arrastar entre etapas (novo lead, cotação, em negociação, venda, perdida); perda pede o
+   motivo, venda exige uma cotação válida.
+
+## Decisões e observações
+
+- **Dinheiro em centavos inteiros** do banco à tela. As únicas divisões (percentual da FIPE e cupom)
+  passam por `dividirArredondando`, com meio centavo pra cima, em `BigInt`.
+- **O motor é o mesmo em todo lugar**: testes, cotador, geração da cotação, `/api/cotar` e a tela de
+  Conferência usam `cotar()`. A diferença é só a fonte de dados.
+- **A cotação gerada é um retrato** (`cotacoes.snapshot`): o banco tem trigger que impede alteração e
+  o usuário não tem política de insert; só o servidor grava, depois de recalcular.
+- **Proposta pública por token** de 36 caracteres hexadecimais aleatórios, lida por uma função
+  `security definer` que devolve só aquela proposta e conta a visualização.
+- **Cupom**: só 5, 10 ou 15%. `cupom_pct: 0` é tratado como cupom inválido (só ausente ou `null` é
+  “sem cupom”).
+- **Marca repetida na mesma categoria** (grafias diferentes no `dados.json`): as entradas são unidas
+  antes de procurar versão e família.
+- **Data da cotação**: o vendedor sempre cota com a data de hoje (fuso de São Paulo); o administrador
+  pode escolher outra data, para conferir tabelas futuras ou passadas.
+- **Lista de veículos é só consulta** na Configuração (16 mil modelos importados do `dados.json`);
+  editar a lista ficou fora do escopo.
+- **PDF da proposta** sai pela impressão do navegador, com CSS de impressão próprio; não há geração de
+  PDF no servidor.
+- **Fora do escopo**: multiempresa, notificações por e-mail, assinatura digital e pagamento.
+
+## Autoria
+
+Desenvolvido com o Claude Code; os commits têm o Claude como coautor, como o teste pede.

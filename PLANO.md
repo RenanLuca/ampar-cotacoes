@@ -139,22 +139,8 @@ Fluxo pensado pra quem vende: o cotador mostra os planos lado a lado **enquanto*
 
 ---
 
-## 7. Cronograma
+## 7. Como foi feito
 
-| Quando | Entrega |
-|---|---|
-| **Ter 15/12 (hoje)** | Scaffold, git, `CLAUDE.md`, motor + testes com os 10 casos passando |
-| **Qua 16/12 manhã** | Supabase: schema, RLS, seed; login e layout; fonte-supabase do motor |
-| **Qua 16/12 tarde** | Nova negociação + cotador + gerar cotação; proposta pública |
-| **Qua 16/12 noite** | Funil, histórico, início; primeiro deploy na Vercel |
-| **Qui 17/12 manhã** | Configuração (CRUDs), usuários, tela de conferência, marca |
-| **Qui 17/12 até 17h** | Polimento mobile, README, manual com prints, observações, checklist em aba anônima |
-| **19h** | Entrega |
-
----
-
-## 8. O que eu preciso de você
-
-1. **Projeto no Supabase** criado (URL, anon key e service role key num `.env.local`, que eu não comito).
-2. **Repositório público no GitHub** e conta na **Vercel** (pro deploy).
-3. **Nome da seguradora** (ou deixo três opções pra você escolher).
+Sem cronograma em fases: tudo construído de uma vez, em commits pequenos (motor e testes primeiro,
+depois banco, fluxo de venda, funil e configuração). Marca escolhida: **Guarida Proteção Veicular**.
+O que falta depende das credenciais: carregar o banco (`npm run db:setup`), testar no navegador e publicar.

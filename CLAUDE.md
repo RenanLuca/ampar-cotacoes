@@ -38,7 +38,8 @@ do cálculo estão em `docs/playbook.md` (R1 a R26) e os dados de origem em `doc
 
 - `npm run dev` · `npm run build` · `npm run typecheck` · `npm run lint`
 - `npm test`: roda o motor contra os 10 casos de conferência e os testes por regra
-- `npm run db:seed`: carrega o `dados.json` no Supabase (precisa do `.env.local`)
+- `npm run db:setup`: aplica as migrations, carrega o `dados.json` e cria os usuários de teste
+  (precisa do `.env.local`; `-- --recarregar` apaga e recarrega a configuração)
 
 ## Commits
 
