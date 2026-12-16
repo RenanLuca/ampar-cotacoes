@@ -6,8 +6,8 @@
 
 | Perfil | Login | O que vê |
 |---|---|---|
-| Administrador | `admin@guarida.app` | tudo, mais a Configuração (tabelas, planos, usuários e a Conferência dos 10 casos) |
-| Vendedor | `vendedor@guarida.app` | as próprias negociações, o cotador e o histórico |
+| Administrador | `avaliacao.admin@guarida.app` | tudo, mais a Configuração (tabelas, planos, usuários e a Conferência dos 10 casos) |
+| Vendedor | `avaliacao.vendedor@guarida.app` | as próprias negociações, o cotador e o histórico |
 
 As senhas seguem junto com a entrega do teste.
 
@@ -44,8 +44,9 @@ npm run dev
 2. carrega regionais, bases, planos, tabelas, faixas e a lista de veículos do `docs/dados.json`
    (só se o banco estiver vazio; `npm run db:setup -- --recarregar` apaga e carrega de novo, sem tocar
    nas negociações);
-3. cria os usuários de teste `admin@guarida.app` e `vendedor@guarida.app`. Se as senhas não estiverem
-   no `.env.local` (`SEED_SENHA_ADMIN`, `SEED_SENHA_VENDEDOR`), ele gera senhas e as grava lá.
+3. cria os usuários de teste (`admin@` e `vendedor@guarida.app`, para desenvolver, e `avaliacao.admin@` e
+   `avaliacao.vendedor@guarida.app`, entregues a quem avalia). Se a senha de algum não estiver no
+   `.env.local` (`SEED_SENHA_*`, `AVALIACAO_SENHA_*`), ele gera uma e a grava lá.
 
 ### Variáveis de ambiente
 

@@ -188,6 +188,9 @@ type UsuarioTeste = { email: string; nome: string; papel: "admin" | "vendedor"; 
 const USUARIOS: UsuarioTeste[] = [
   { email: "admin@guarida.app", nome: "Ana Administradora", papel: "admin", envSenha: "SEED_SENHA_ADMIN", whatsapp: "11990000001" },
   { email: "vendedor@guarida.app", nome: "Victor Vendedor", papel: "vendedor", envSenha: "SEED_SENHA_VENDEDOR", whatsapp: "11990000002" },
+  // Acessos entregues a quem avalia o teste: separados dos de desenvolvimento, com senha própria.
+  { email: "avaliacao.admin@guarida.app", nome: "Carla Coordenadora", papel: "admin", envSenha: "AVALIACAO_SENHA_ADMIN", whatsapp: "11990000003" },
+  { email: "avaliacao.vendedor@guarida.app", nome: "Bruno Barbosa", papel: "vendedor", envSenha: "AVALIACAO_SENHA_VENDEDOR", whatsapp: "11990000004" },
 ];
 
 async function criarUsuarios() {
@@ -202,7 +205,7 @@ async function criarUsuarios() {
     if (!id) {
       let senha = process.env[u.envSenha];
       if (!senha) {
-        senha = `Guarida-${randomBytes(4).toString("hex")}`;
+        senha = `Guarida-${randomBytes(6).toString("base64url")}`;
         appendFileSync(join(raiz, ".env.local"), `\n${u.envSenha}=${senha}\n`);
         console.log(`  senha de ${u.email} gerada e gravada em .env.local (${u.envSenha})`);
       }
