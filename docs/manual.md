@@ -23,7 +23,8 @@ cliente abre sem login.
 
 ## 2. Início
 
-O resumo do dia: negociações abertas, cotações e propostas enviadas na semana, vendas do mês. Embaixo,
+O resumo do dia: negociações abertas e, no período escolhido em **Período** (7, 15 ou 30 dias),
+cotações, propostas enviadas e vendas com a conversão. Embaixo,
 o que pede atenção: **quem abriu a proposta** (hora boa para chamar no WhatsApp), **propostas
 vencendo** nos próximos 2 dias e **leads sem cotação**.
 
@@ -146,7 +147,7 @@ Se for erro de digitação, use **Corrigir dados** e cote de novo.
 
 O menu **Configuração** só aparece para o administrador.
 
-No **Início**, o administrador vê também o **Desempenho por vendedor** do mês: negociações em aberto,
+No **Início**, o administrador vê também o **Desempenho por vendedor** no mesmo período: negociações em aberto,
 cotações, propostas enviadas, propostas abertas pelo cliente, vendas, perdidas e a conversão. Clicar no
 nome abre o Funil filtrado por aquele vendedor.
 

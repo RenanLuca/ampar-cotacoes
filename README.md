@@ -157,7 +157,7 @@ scripts/setup-db.ts   migrations + carga do dados.json + usuários de teste
   - **renovar** a cotação com os mesmos plano, adicionais, cupom e adesão, recalculados pela tabela
     de hoje (a cotação antiga não muda);
   - **desempenho por vendedor** no Início do administrador: cotações, enviadas, abertas, vendas e
-    conversão do mês.
+    conversão, com filtro de 7, 15 ou 30 dias.
 - **Fora do escopo**: multiempresa, notificações por e-mail, assinatura digital e pagamento.
 
 ## Autoria
