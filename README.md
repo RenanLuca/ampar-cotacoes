@@ -1,5 +1,16 @@
 # Guarida Proteção Veicular · Motor de cotações
 
+[![CI](https://github.com/RenanLuca/teste-liga/actions/workflows/ci.yml/badge.svg)](https://github.com/RenanLuca/teste-liga/actions/workflows/ci.yml)
+
+**App publicado:** https://teste-liga-iota.vercel.app
+
+| Perfil | Login | O que vê |
+|---|---|---|
+| Administrador | `admin@guarida.app` | tudo, mais a Configuração (tabelas, planos, usuários e a Conferência dos 10 casos) |
+| Vendedor | `vendedor@guarida.app` | as próprias negociações, o cotador e o histórico |
+
+As senhas seguem junto com a entrega do teste.
+
 Sistema de cotação de proteção veicular feito para o teste de Desenvolvedor(a) Full Stack Júnior.
 O vendedor cadastra o cliente e o veículo, cota os planos pelas tabelas de preço reais, gera uma
 cotação (que vira um retrato imutável) e manda ao cliente um link de proposta com cara de documento.
@@ -55,9 +66,17 @@ npm run lint
 npm run build
 ```
 
+### CI
+
+A cada push na `main` e em todo pull request, o GitHub Actions roda os tipos, o lint, os testes do
+motor e o build (`.github/workflows/ci.yml`). O build usa chaves fictícias: nenhuma chave real entra
+no CI.
+
 ### Deploy (Vercel)
 
-Importe o repositório na Vercel e cadastre `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+O projeto está ligado ao repositório: cada push na `main` publica sozinho. As funções rodam em
+`pdx1` (Oregon, `vercel.json`), a mesma região do banco no Supabase, para cada tela não atravessar o
+continente várias vezes. Para publicar outra cópia, importe o repositório na Vercel e cadastre `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 e `SUPABASE_SERVICE_ROLE_KEY`. No Supabase, em Authentication, desligue o cadastro público
 (“Allow new users to sign up”): os acessos são criados pelo administrador em Configuração › Usuários.
 
@@ -116,6 +135,9 @@ scripts/setup-db.ts   migrations + carga do dados.json + usuários de teste
   editar a lista ficou fora do escopo.
 - **PDF da proposta** sai pela impressão do navegador, com CSS de impressão próprio; não há geração de
   PDF no servidor.
+- **Carregamento e erro**: toda tela interna tem esqueleto com o mesmo desenho da página (`loading.tsx`)
+  e uma tela de erro com "Tentar de novo" e o código para o suporte (`error.tsx`, `global-error.tsx`).
+  A proposta pública tem a própria tela de erro, sem link para a área interna.
 - **Fora do escopo**: multiempresa, notificações por e-mail, assinatura digital e pagamento.
 
 ## Autoria
