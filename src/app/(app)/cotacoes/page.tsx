@@ -37,7 +37,12 @@ type Linha = {
 
 function Situacao({ c }: { c: Linha }) {
   if (c.status === "fora_da_tabela") {
-    return <Badge className="bg-ambar-claro text-amber-900">Fora da tabela · {MOTIVOS_FORA[c.motivo ?? ""] ?? c.motivo}</Badge>;
+    return (
+      <div className="space-y-1">
+        <Badge className="bg-ambar-claro text-amber-900">Fora da tabela</Badge>
+        <p className="text-xs whitespace-normal text-muted-foreground">{MOTIVOS_FORA[c.motivo ?? ""] ?? c.motivo}</p>
+      </div>
+    );
   }
   if (c.valida_ate < hojeSP()) return <Badge variant="outline" className="text-muted-foreground">Vencida</Badge>;
   if (c.vista_em)
@@ -101,6 +106,7 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
 
   return (
     <Pagina
+      largura="max-w-7xl"
       titulo="Histórico e propostas"
       descricao={
         usuario.papel === "admin" ? "Todas as cotações geradas na operação." : "As cotações que você gerou e as propostas enviadas."
@@ -122,8 +128,8 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
           />
         ) : (
           <>
-            {/* Celular: cartões */}
-            <ul className="space-y-2 md:hidden">
+            {/* Celular e tablet: cartões */}
+            <ul className="grid gap-2 md:grid-cols-2 lg:hidden">
               {linhas.map((c) => (
                 <li key={c.id} className="rounded-xl border bg-card p-4 shadow-xs">
                   <div className="flex items-start justify-between gap-2">
@@ -154,7 +160,7 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
             </ul>
 
             {/* Desktop: tabela */}
-            <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-xs md:block">
+            <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-xs lg:block">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/50">
@@ -171,7 +177,7 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
                   {linhas.map((c) => (
                     <TableRow key={c.id}>
                       <TableCell className="tabular pl-4 font-medium">{formatarNumero(c.numero)}</TableCell>
-                      <TableCell className="max-w-72">
+                      <TableCell className="max-w-80">
                         <Link href={`/negociacoes/${c.negociacoes.id}`} className="font-medium hover:text-marca">
                           {c.negociacoes.cliente_nome}
                         </Link>
