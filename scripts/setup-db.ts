@@ -186,11 +186,11 @@ async function carregarDados() {
 type UsuarioTeste = { email: string; nome: string; papel: "admin" | "vendedor"; envSenha: string; whatsapp: string };
 
 const USUARIOS: UsuarioTeste[] = [
-  { email: "admin@guarida.app", nome: "Ana Administradora", papel: "admin", envSenha: "SEED_SENHA_ADMIN", whatsapp: "11990000001" },
-  { email: "vendedor@guarida.app", nome: "Victor Vendedor", papel: "vendedor", envSenha: "SEED_SENHA_VENDEDOR", whatsapp: "11990000002" },
+  { email: "admin@norte.app", nome: "Ana Administradora", papel: "admin", envSenha: "SEED_SENHA_ADMIN", whatsapp: "11990000001" },
+  { email: "vendedor@norte.app", nome: "Victor Vendedor", papel: "vendedor", envSenha: "SEED_SENHA_VENDEDOR", whatsapp: "11990000002" },
   // Acessos entregues a quem avalia o teste: separados dos de desenvolvimento, com senha própria.
-  { email: "avaliacao.admin@guarida.app", nome: "Carla Coordenadora", papel: "admin", envSenha: "AVALIACAO_SENHA_ADMIN", whatsapp: "11990000003" },
-  { email: "avaliacao.vendedor@guarida.app", nome: "Bruno Barbosa", papel: "vendedor", envSenha: "AVALIACAO_SENHA_VENDEDOR", whatsapp: "11990000004" },
+  { email: "avaliacao.admin@norte.app", nome: "Carla Coordenadora", papel: "admin", envSenha: "AVALIACAO_SENHA_ADMIN", whatsapp: "11990000003" },
+  { email: "avaliacao.vendedor@norte.app", nome: "Bruno Barbosa", papel: "vendedor", envSenha: "AVALIACAO_SENHA_VENDEDOR", whatsapp: "11990000004" },
 ];
 
 async function criarUsuarios() {
@@ -202,10 +202,24 @@ async function criarUsuarios() {
     const [existente] = await sql<{ id: string }[]>`select id from auth.users where email = ${u.email}`;
     let id = existente?.id;
 
+    // A marca mudou de Guarida para Norte: quem já existia com o domínio antigo é renomeado,
+    // e mantém o mesmo usuário, a mesma senha e as mesmas negociações.
+    if (!id) {
+      const antigo = u.email.replace("@norte.app", "@guarida.app");
+      const [legado] = await sql<{ id: string }[]>`select id from auth.users where email = ${antigo}`;
+      if (legado) {
+        const { error } = await supabase.auth.admin.updateUserById(legado.id, { email: u.email, email_confirm: true });
+        if (error) throw error;
+        await sql`update public.profiles set email = ${u.email} where id = ${legado.id}`;
+        id = legado.id;
+        console.log(`→ usuário renomeado: ${antigo} → ${u.email}`);
+      }
+    }
+
     if (!id) {
       let senha = process.env[u.envSenha];
       if (!senha) {
-        senha = `Guarida-${randomBytes(6).toString("base64url")}`;
+        senha = `Norte-${randomBytes(6).toString("base64url")}`;
         appendFileSync(join(raiz, ".env.local"), `\n${u.envSenha}=${senha}\n`);
         console.log(`  senha de ${u.email} gerada e gravada em .env.local (${u.envSenha})`);
       }
