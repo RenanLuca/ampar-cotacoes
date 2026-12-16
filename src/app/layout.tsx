@@ -10,13 +10,13 @@ const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 const heading = Bricolage_Grotesque({ variable: "--font-heading", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Guarida Proteção Veicular", template: "%s · Guarida" },
+  title: { default: "Norte Proteção Veicular", template: "%s · Norte" },
   description: "Cotação de proteção veicular: do cliente à proposta, com as tabelas da operação.",
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1f5753",
+  themeColor: "#1b2a4a",
   width: "device-width",
   initialScale: 1,
 };

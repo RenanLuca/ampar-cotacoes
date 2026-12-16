@@ -12,6 +12,8 @@
   --font-heading: var(--font-heading);
   --color-marca: var(--marca);
   --color-marca-escura: var(--marca-escura);
+  --color-destaque: var(--destaque);
+  --color-destaque-claro: var(--destaque-claro);
   --color-ambar: var(--ambar);
   --color-ambar-claro: var(--ambar-claro);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -53,43 +55,46 @@
 }
 
 :root {
-  /* Guarida Proteção Veicular: verde-petróleo (abrigo, confiança) + âmbar (calor, atenção) */
-  --background: oklch(0.985 0.004 95);
-  --foreground: oklch(0.21 0.025 200);
+  /* Norte Proteção Veicular: azul-marinho (confiança, rumo) + coral (destaque, energia).
+     O âmbar segue só como cor de aviso (fora da tabela, exige rastreador). */
+  --background: oklch(0.982 0.003 92);
+  --foreground: oklch(0.22 0.03 264);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.025 200);
+  --card-foreground: oklch(0.22 0.03 264);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.025 200);
-  --primary: oklch(0.42 0.08 186);
-  --primary-foreground: oklch(0.985 0.01 180);
-  --secondary: oklch(0.955 0.015 180);
-  --secondary-foreground: oklch(0.3 0.06 190);
-  --muted: oklch(0.962 0.006 95);
-  --muted-foreground: oklch(0.5 0.02 200);
-  --accent: oklch(0.95 0.02 180);
-  --accent-foreground: oklch(0.3 0.06 190);
+  --popover-foreground: oklch(0.22 0.03 264);
+  --primary: oklch(0.34 0.07 264);
+  --primary-foreground: oklch(0.985 0.004 92);
+  --secondary: oklch(0.955 0.012 264);
+  --secondary-foreground: oklch(0.3 0.06 264);
+  --muted: oklch(0.962 0.005 92);
+  --muted-foreground: oklch(0.5 0.022 264);
+  --accent: oklch(0.95 0.015 264);
+  --accent-foreground: oklch(0.3 0.06 264);
   --destructive: oklch(0.58 0.21 27);
-  --border: oklch(0.912 0.009 95);
-  --input: oklch(0.89 0.01 95);
-  --ring: oklch(0.55 0.09 186);
-  --marca: oklch(0.42 0.08 186);
-  --marca-escura: oklch(0.27 0.045 195);
+  --border: oklch(0.912 0.008 92);
+  --input: oklch(0.89 0.01 92);
+  --ring: oklch(0.55 0.1 264);
+  --marca: oklch(0.289 0.062 264);
+  --marca-escura: oklch(0.229 0.048 264);
+  --destaque: oklch(0.729 0.17 35);
+  --destaque-claro: oklch(0.95 0.026 38);
   --ambar: oklch(0.8 0.145 72);
   --ambar-claro: oklch(0.96 0.045 85);
-  --chart-1: oklch(0.42 0.08 186);
-  --chart-2: oklch(0.8 0.145 72);
-  --chart-3: oklch(0.62 0.1 186);
-  --chart-4: oklch(0.6 0.12 250);
+  --chart-1: oklch(0.34 0.07 264);
+  --chart-2: oklch(0.729 0.17 35);
+  --chart-3: oklch(0.6 0.1 264);
+  --chart-4: oklch(0.65 0.1 190);
   --chart-5: oklch(0.58 0.21 27);
   --radius: 0.7rem;
-  --sidebar: oklch(0.255 0.04 195);
-  --sidebar-foreground: oklch(0.93 0.015 180);
-  --sidebar-primary: oklch(0.8 0.145 72);
-  --sidebar-primary-foreground: oklch(0.22 0.03 195);
-  --sidebar-accent: oklch(0.32 0.045 193);
+  --sidebar: oklch(0.255 0.055 264);
+  --sidebar-foreground: oklch(0.93 0.012 264);
+  --sidebar-primary: oklch(0.729 0.17 35);
+  --sidebar-primary-foreground: oklch(0.22 0.04 264);
+  --sidebar-accent: oklch(0.32 0.06 264);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.34 0.04 193);
-  --sidebar-ring: oklch(0.8 0.145 72);
+  --sidebar-border: oklch(0.34 0.055 264);
+  --sidebar-ring: oklch(0.729 0.17 35);
 }
 
 .dark {

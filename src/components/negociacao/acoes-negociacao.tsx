@@ -267,7 +267,7 @@ export function EnviarProposta({
   const primeiroNome = clienteNome.split(" ")[0];
 
   function whatsapp() {
-    const mensagem = `Olá, ${primeiroNome}! Aqui está a sua proposta de proteção veicular da Guarida (nº ${numero}), válida até ${validaAte}: ${url()}`;
+    const mensagem = `Olá, ${primeiroNome}! Aqui está a sua proposta de proteção veicular da Norte (nº ${numero}), válida até ${validaAte}: ${url()}`;
     const link = linkWhatsApp(clienteCelular, mensagem);
     if (link) window.open(link, "_blank", "noopener");
     registrar.mutate(cotacaoId);

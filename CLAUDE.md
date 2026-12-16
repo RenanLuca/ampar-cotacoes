@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Motor de cotações (Guarida Proteção Veicular)
+# Motor de cotações (Norte Proteção Veicular)
 
 Sistema de cotação de proteção veicular: o vendedor cadastra cliente e veículo, cota os planos
 pelas tabelas de preço reais, gera uma cotação imutável e envia uma proposta pública. As regras

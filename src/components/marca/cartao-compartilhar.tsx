@@ -1,4 +1,4 @@
-import { CARRO, COR_MARCA, ESCUDO, FAROIS, PARA_BRISA } from "./logo";
+import { COR_MARCA, PONTA_NORTE, ROSA, ROSA_SUL, SELO } from "./logo";
 
 // Imagem do cartão de prévia (WhatsApp, redes), desenhada com o ImageResponse do next/og.
 // Só estilos em linha e flexbox: é o que o gerador de imagem entende.
@@ -32,21 +32,20 @@ export async function fontesDoCartao() {
 }
 
 const COR = {
-  fundo: "#123b38",
-  marca: "#1f5753",
-  ambar: "#f0b14c",
+  fundo: "#111c33",
+  marca: "#1b2a4a",
+  destaque: "#ff7a59",
   texto: "#ffffff",
   suave: "rgba(255,255,255,0.62)",
   linha: "rgba(255,255,255,0.14)",
 };
 
-function Escudo({ tamanho }: { tamanho: number }) {
+function Simbolo({ tamanho }: { tamanho: number }) {
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 40 40">
-      <path d={ESCUDO} fill={COR.marca} stroke="rgba(255,255,255,0.3)" strokeWidth="1.2" />
-      <path d={CARRO} fill={COR_MARCA.carro} />
-      <path d={PARA_BRISA} fill={COR.marca} />
-      <path d={FAROIS} fill={COR.ambar} />
+      <path d={SELO} fill={COR.marca} stroke="rgba(255,255,255,0.28)" strokeWidth="1.2" />
+      <path d={ROSA_SUL} fill={COR_MARCA.rosa} />
+      <path d={PONTA_NORTE} fill={COR.destaque} />
     </svg>
   );
 }
@@ -76,21 +75,21 @@ export function CartaoCompartilhar({ dados }: { dados?: DadosCartao }) {
         fontFamily: "Bricolage, sans-serif",
       }}
     >
-      {/* O escudo grande, saindo pela borda */}
+      {/* A rosa dos ventos grande, saindo pela borda */}
       <svg
         width={620}
         height={620}
         viewBox="0 0 40 40"
-        style={{ position: "absolute", right: -250, bottom: -290, opacity: 0.16 }}
+        style={{ position: "absolute", right: -310, bottom: -310, opacity: 0.16 }}
       >
-        <path d={ESCUDO} fill="none" stroke={COR.ambar} strokeWidth="1.2" strokeLinejoin="round" />
+        <path d={ROSA} fill="none" stroke={COR.destaque} strokeWidth="0.6" strokeLinejoin="round" />
       </svg>
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <Escudo tamanho={76} />
+          <Simbolo tamanho={76} />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 46, fontWeight: 700, letterSpacing: -1 }}>Guarida</span>
+            <span style={{ fontSize: 46, fontWeight: 700, letterSpacing: -1 }}>Norte</span>
             <span style={{ fontSize: 17, letterSpacing: 5, color: COR.suave }}>PROTEÇÃO VEICULAR</span>
           </div>
         </div>
@@ -111,13 +110,13 @@ export function CartaoCompartilhar({ dados }: { dados?: DadosCartao }) {
 
       {dados ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 860 }}>
-          <span style={{ fontSize: 32, color: COR.ambar, fontWeight: 500 }}>{dados.cliente}, sua proposta chegou</span>
+          <span style={{ fontSize: 32, color: COR.destaque, fontWeight: 500 }}>{dados.cliente}, sua proposta chegou</span>
           <span style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1 }}>{dados.veiculo}</span>
         </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 }}>
           <span>Do primeiro contato</span>
-          <span>à proposta, <span style={{ color: COR.ambar, marginLeft: 18 }}>em minutos.</span></span>
+          <span>à proposta, <span style={{ color: COR.destaque, marginLeft: 18 }}>em minutos.</span></span>
         </div>
       )}
 

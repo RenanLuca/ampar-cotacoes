@@ -24,7 +24,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         toastOptions={{
           className: "!rounded-xl !text-sm !shadow-lg",
           style: { fontFamily: "var(--font-sans)" },
-          success: { iconTheme: { primary: "#1f5753", secondary: "#fff" } },
+          success: { iconTheme: { primary: "#1b2a4a", secondary: "#fff" } },
         }}
       />
     </QueryClientProvider>

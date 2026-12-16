@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
-import { ESCUDO, LogoMarca } from "@/components/marca/logo";
+import { LogoMarca, ROSA } from "@/components/marca/logo";
 import { IconeWhatsApp } from "@/components/negociacao/icone-whatsapp";
 import { Button } from "@/components/ui/button";
 import { formatarCentavos } from "@/lib/cotacao/dinheiro";
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/p/[token]">): Pro
 
   // Título e texto do cartão que aparece quando o link é colado no WhatsApp.
   const s = p.snapshot;
-  const titulo = `Proposta nº ${formatarNumero(p.numero)} · Guarida Proteção Veicular`;
+  const titulo = `Proposta nº ${formatarNumero(p.numero)} · Norte Proteção Veicular`;
   const escolhido = s.resultado.planos.find((x) => x.selecionado);
   const descricao = [
     `${s.cliente.nome.split(" ")[0]}, sua proposta de proteção para ${s.veiculo.marca} ${s.veiculo.modelo.replace(/\.+$/, "")}.`,
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: PageProps<"/p/[token]">): Pro
     title: `Proposta nº ${formatarNumero(p.numero)}`,
     description: descricao,
     robots: { index: false, follow: false },
-    openGraph: { type: "website", siteName: "Guarida Proteção Veicular", locale: "pt_BR", title: titulo, description: descricao },
+    openGraph: { type: "website", siteName: "Norte Proteção Veicular", locale: "pt_BR", title: titulo, description: descricao },
     twitter: { card: "summary_large_image", title: titulo, description: descricao },
   };
 }
@@ -102,17 +102,17 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
 
   return (
     <main className="min-h-svh bg-[oklch(0.955_0.008_95)] px-3 py-5 sm:px-6 sm:py-10 print:bg-white print:p-0">
-      <article className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(16,60,58,0.25)] print:max-w-none print:rounded-none print:shadow-none">
+      <article className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(27,42,74,0.25)] print:max-w-none print:rounded-none print:shadow-none">
         {/* Cabeçalho */}
         <header className="relative overflow-hidden bg-marca-escura px-6 py-7 text-white sm:px-10 sm:py-9">
           <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute -top-16 -right-16 size-72 opacity-[0.12]">
-            <path d={ESCUDO} fill="none" stroke="var(--ambar)" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d={ROSA} fill="none" stroke="var(--destaque)" strokeWidth="0.8" strokeLinejoin="round" />
           </svg>
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-center gap-3">
               <LogoMarca className="size-11" contorno />
               <div className="leading-tight">
-                <p className="font-heading text-2xl font-semibold">Guarida</p>
+                <p className="font-heading text-2xl font-semibold">Norte</p>
                 <p className="text-[11px] uppercase tracking-[0.16em] text-white/60">Proteção Veicular</p>
               </div>
             </div>
@@ -263,7 +263,7 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
         <footer className="border-t px-6 py-5 text-xs leading-relaxed text-muted-foreground sm:px-10">
           Valores calculados pela {r.tabela_nome}, regional {r.regional_nome}, categoria {r.categoria_nome}, em{" "}
           {formatarData(s.data_cotacao)}. Proposta gerada em {formatarDataHora(proposta.criado_em)} e válida até{" "}
-          {formatarData(proposta.valida_ate)}. A mensalidade não inclui a adesão nem a participação. Guarida Proteção
+          {formatarData(proposta.valida_ate)}. A mensalidade não inclui a adesão nem a participação. Norte Proteção
           Veicular é uma associação de proteção veicular; esta proposta não é apólice de seguro.
         </footer>
       </article>

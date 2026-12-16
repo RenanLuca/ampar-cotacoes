@@ -142,5 +142,5 @@ Fluxo pensado pra quem vende: o cotador mostra os planos lado a lado **enquanto*
 ## 7. Como foi feito
 
 Sem cronograma em fases: tudo construído de uma vez, em commits pequenos (motor e testes primeiro,
-depois banco, fluxo de venda, funil e configuração). Marca escolhida: **Guarida Proteção Veicular**.
+depois banco, fluxo de venda, funil e configuração). Marca escolhida: **Norte Proteção Veicular** (antes Guarida).
 O que falta depende das credenciais: carregar o banco (`npm run db:setup`), testar no navegador e publicar.

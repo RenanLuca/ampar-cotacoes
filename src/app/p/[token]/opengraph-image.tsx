@@ -7,7 +7,7 @@ import { formatarData } from "@/lib/datas";
 import { formatarNumero } from "@/lib/dominio";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
-export const alt = "Proposta de proteção veicular da Guarida";
+export const alt = "Proposta de proteção veicular da Norte";
 export const size = TAMANHO_CARTAO;
 export const contentType = "image/png";
 

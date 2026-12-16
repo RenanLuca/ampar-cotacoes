@@ -13,13 +13,13 @@ export default function ErroGlobal({ error, retry }: { error: unknown; retry: ()
           display: "grid",
           placeItems: "center",
           fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
-          background: "#f7f5f0",
+          background: "#f6f5f2",
           color: "#14302b",
         }}
       >
-        <title>Erro · Guarida</title>
+        <title>Erro · Norte</title>
         <main style={{ maxWidth: 420, padding: 24, textAlign: "center" }}>
-          <p style={{ fontWeight: 700, letterSpacing: "0.02em", color: "#0f5c52" }}>Guarida Proteção Veicular</p>
+          <p style={{ fontWeight: 700, letterSpacing: "0.02em", color: "#1b2a4a" }}>Norte Proteção Veicular</p>
           <h1 style={{ fontSize: 22, margin: "16px 0 8px" }}>Algo deu errado</h1>
           <p style={{ color: "#5b6b67", fontSize: 14, lineHeight: 1.5 }}>
             O sistema não conseguiu abrir agora. Tente de novo em instantes.
@@ -31,7 +31,7 @@ export default function ErroGlobal({ error, retry }: { error: unknown; retry: ()
               padding: "10px 18px",
               borderRadius: 10,
               border: 0,
-              background: "#0f5c52",
+              background: "#1b2a4a",
               color: "#fff",
               fontSize: 14,
               fontWeight: 600,
