@@ -1,6 +1,6 @@
 "use client";
 
-import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
+import { CalendarIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 
@@ -50,6 +50,19 @@ export function FiltrosHistorico() {
           <SelectItem value="validas">Propostas válidas</SelectItem>
           <SelectItem value="vistas">Vistas pelo cliente</SelectItem>
           <SelectItem value="fora">Fora da tabela</SelectItem>
+        </SelectContent>
+      </Select>
+      <Select value={params.get("validade") ?? "todas"} onValueChange={(v) => aplicar("validade", v)}>
+        <SelectTrigger className="h-10 w-full sm:w-52" aria-label="Filtrar por validade">
+          <CalendarIcon className="text-muted-foreground" />
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="todas">Qualquer validade</SelectItem>
+          <SelectItem value="hoje">Vencem hoje</SelectItem>
+          <SelectItem value="3dias">Vencem em até 3 dias</SelectItem>
+          <SelectItem value="7dias">Vencem em até 7 dias</SelectItem>
+          <SelectItem value="vencidas">Já vencidas</SelectItem>
         </SelectContent>
       </Select>
     </div>

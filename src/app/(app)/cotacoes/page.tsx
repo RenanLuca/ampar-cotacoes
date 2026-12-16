@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { exigirUsuario } from "@/lib/auth";
 import { formatarCentavos } from "@/lib/cotacao/dinheiro";
+import { somarDias } from "@/lib/cotacao/motor";
 import { formatarData, formatarDataHora, hojeSP } from "@/lib/datas";
 import { MOTIVOS_FORA, formatarNumero } from "@/lib/dominio";
 import { criarClienteServidor } from "@/lib/supabase/server";
@@ -71,6 +72,7 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   const status = typeof sp.status === "string" ? sp.status : "todas";
+  const validade = typeof sp.validade === "string" ? sp.validade : "todas";
   const pagina = Math.max(1, Number(sp.pagina) || 1);
 
   const supabase = await criarClienteServidor();
@@ -92,6 +94,14 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
   if (status === "validas") consulta = consulta.eq("status", "ok").gte("valida_ate", hojeSP());
   if (status === "vistas") consulta = consulta.not("vista_em", "is", null);
 
+  // Validade: só as cotações com proposta (as fora da tabela não têm o que vencer).
+  const hoje = hojeSP();
+  const venceAte: Record<string, number> = { hoje: 0, "3dias": 3, "7dias": 7 };
+  if (validade in venceAte) {
+    consulta = consulta.eq("status", "ok").gte("valida_ate", hoje).lte("valida_ate", somarDias(hoje, venceAte[validade]));
+  }
+  if (validade === "vencidas") consulta = consulta.eq("status", "ok").lt("valida_ate", hoje);
+
   const { data, count } = await consulta;
   const linhas = (data ?? []) as unknown as Linha[];
   const total = count ?? 0;
@@ -100,6 +110,7 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
     const u = new URLSearchParams();
     if (q) u.set("q", q);
     if (status !== "todas") u.set("status", status);
+    if (validade !== "todas") u.set("validade", validade);
     if (p > 1) u.set("pagina", String(p));
     return `/cotacoes${u.size ? `?${u}` : ""}`;
   };
@@ -118,7 +129,7 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
         {linhas.length === 0 ? (
           <Vazio
             icone={<FileTextIcon />}
-            titulo={q || status !== "todas" ? "Nenhuma cotação com esses filtros" : "Nenhuma cotação ainda"}
+            titulo={q || status !== "todas" || validade !== "todas" ? "Nenhuma cotação com esses filtros" : "Nenhuma cotação ainda"}
             descricao="As cotações aparecem aqui assim que são geradas numa negociação."
             acao={
               <Button asChild>
