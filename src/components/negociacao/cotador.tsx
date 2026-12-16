@@ -320,7 +320,7 @@ export function Cotador({
   const escolhido = ok?.planos.find((p) => p.plano === plano);
 
   return (
-    <div className="grid gap-6 pb-24 lg:grid-cols-[1fr_320px] lg:pb-0">
+    <div className="grid gap-6 pb-24 lg:grid-cols-[1fr_288px] xl:grid-cols-[1fr_320px] lg:pb-0">
       <div className="@container min-w-0 space-y-5">
         {/* Veículo */}
         <section className="flex flex-col gap-4 rounded-2xl border bg-card p-5 shadow-xs @md:flex-row @md:items-center @md:justify-between">
@@ -411,7 +411,7 @@ export function Cotador({
         )}
 
         {!resultado && consulta.isLoading && (
-          <div className="grid gap-4 @2xl:grid-cols-2">
+          <div className="grid gap-4 @xl:grid-cols-2">
             <Skeleton className="h-[520px] rounded-2xl" />
             <Skeleton className="h-[520px] rounded-2xl" />
           </div>
@@ -446,7 +446,7 @@ export function Cotador({
             <div
               className={cn(
                 "grid gap-4 transition-opacity",
-                ok.planos.length > 1 ? "@2xl:grid-cols-2" : "max-w-xl",
+                ok.planos.length > 1 ? "@xl:grid-cols-2" : "max-w-xl",
                 calculando && "opacity-70",
               )}
             >
