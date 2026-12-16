@@ -103,7 +103,7 @@ export default async function VeiculosPage({ searchParams }: PageProps<"/config/
           <Vazio titulo="Nenhuma marca encontrada" descricao={`Nada parecido com “${marca}” na lista ${lista} para ${tipo}.`} />
         ) : (
           linhas.map((l, i) => (
-            <details key={`${l.categoria}-${l.marca}-${i}`} className="group rounded-2xl border bg-card shadow-xs" open={linhas.length <= 3}>
+            <details key={`${l.categoria}-${l.marca}-${i}`} className="group rounded-2xl border bg-card shadow-xs" open={linhas.length <= 3 || achado?.marca === l}>
               <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-4">
                 <span className="font-semibold">{l.marca}</span>
                 <Badge variant="secondary">{nomeCategoria[l.categoria] ?? l.categoria}</Badge>
