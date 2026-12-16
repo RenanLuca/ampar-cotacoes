@@ -8,7 +8,7 @@ import { criarFonteSupabase } from "@/lib/cotacao/fonte-supabase";
 import { cotar } from "@/lib/cotacao/motor";
 import type { EntradaCotacao } from "@/lib/cotacao/tipos";
 import { hojeSP } from "@/lib/datas";
-import { ETAPA_POR_ID, type Etapa } from "@/lib/dominio";
+import { ETAPA_POR_ID, formatarNumero, type Etapa } from "@/lib/dominio";
 import { schemaAjustes, schemaNegociacao, type Ajustes, type DadosNegociacao } from "@/lib/schemas";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { criarClienteServidor } from "@/lib/supabase/server";
@@ -293,8 +293,8 @@ export async function gerarCotacao(args: {
     para_etapa: etapaNova !== neg.etapa ? etapaNova : null,
     descricao:
       resultado.status === "ok"
-        ? `Cotação nº ${cotacao.numero} gerada${escolhido ? ` com o plano ${escolhido.nome}` : ""}`
-        : `Cotação nº ${cotacao.numero} registrada fora da tabela: ${resultado.mensagem}`,
+        ? `Cotação nº ${formatarNumero(cotacao.numero)} gerada${escolhido ? ` com o plano ${escolhido.nome}` : ""}`
+        : `Cotação nº ${formatarNumero(cotacao.numero)} registrada fora da tabela: ${resultado.mensagem}`,
     usuario_id: usuario.id,
   });
 

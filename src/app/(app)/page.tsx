@@ -119,7 +119,8 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
   const supabase = await criarClienteServidor();
   const hoje = hojeSP();
   const seteDias = instanteHaDias(7);
-  const inicioMes = `${hoje.slice(0, 8)}01`;
+  // Meia-noite do dia 1 no horário de Brasília (sem horário de verão desde 2019).
+  const inicioMes = `${hoje.slice(0, 8)}01T00:00:00-03:00`;
 
   const contar = (q: PromiseLike<{ count: number | null }>) => q.then((r) => r.count ?? 0);
 
