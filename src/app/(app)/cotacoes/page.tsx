@@ -153,8 +153,8 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
           )
         ) : (
           <>
-            {/* Celular e tablet: cartões */}
-            <ul className="grid gap-2 md:grid-cols-2 lg:hidden">
+            {/* Celular, tablet e notebook com menu: cartões (a tabela só entra quando cabe inteira) */}
+            <ul className="grid gap-2 md:grid-cols-2 xl:hidden">
               {linhas.map((c) => (
                 <li key={c.id} className="rounded-xl border bg-card p-4 shadow-xs">
                   <div className="flex items-start justify-between gap-2">
@@ -185,7 +185,7 @@ export default async function HistoricoPage({ searchParams }: PageProps<"/cotaco
             </ul>
 
             {/* Desktop: tabela */}
-            <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-xs lg:block">
+            <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-xs xl:block">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/50">
