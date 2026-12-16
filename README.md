@@ -126,6 +126,11 @@ scripts/setup-db.ts   migrations + carga do dados.json + usuários de teste
   o usuário não tem política de insert; só o servidor grava, depois de recalcular.
 - **Proposta pública por token** de 36 caracteres hexadecimais aleatórios, lida por uma função
   `security definer` que devolve só aquela proposta e conta a visualização.
+- **Segurança no banco, não só no app**: RLS em todas as tabelas; o anônimo não tem permissão em
+  nenhuma (a proposta pública passa por uma função `security definer` que devolve só aquela); o vendedor
+  vê apenas as próprias negociações e o próprio perfil; só o admin altera a configuração; a cotação
+  não pode ser alterada (trigger) nem criada pelo navegador; e as regras do funil (venda exige cotação,
+  perda exige motivo) valem também para quem chamar a API direto.
 - **Prévia no WhatsApp**: o link da proposta abre um cartão com o logo, o número, o veículo e o preço
   escolhido (`opengraph-image`). O robô que monta a prévia não conta como "o cliente abriu": a função
   `proposta_publica` só conta a visualização quando quem pede não é robô nem está logado.
