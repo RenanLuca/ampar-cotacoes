@@ -1,8 +1,8 @@
 # Ampar Proteção Veicular · Motor de cotações
 
-[![CI](https://github.com/RenanLuca/teste-liga/actions/workflows/ci.yml/badge.svg)](https://github.com/RenanLuca/teste-liga/actions/workflows/ci.yml)
+[![CI](https://github.com/RenanLuca/ampar-cotacoes/actions/workflows/ci.yml/badge.svg)](https://github.com/RenanLuca/ampar-cotacoes/actions/workflows/ci.yml)
 
-**App publicado:** https://teste-liga-iota.vercel.app
+**App publicado:** https://ampar-cotacoes.vercel.app
 
 **Manual de como cotar (com as telas):** [docs/manual.md](docs/manual.md)
 

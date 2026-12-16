@@ -1,6 +1,6 @@
 # Manual de como cotar · Ampar Proteção Veicular
 
-**App:** https://teste-liga-iota.vercel.app
+**App:** https://ampar-cotacoes.vercel.app
 
 | Perfil | Login | O que faz |
 |---|---|---|
