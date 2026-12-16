@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
-import { LogoMarca } from "@/components/marca/logo";
+import { ARCO_G, LogoMarca } from "@/components/marca/logo";
 import { IconeWhatsApp } from "@/components/negociacao/icone-whatsapp";
 import { Button } from "@/components/ui/button";
 import { formatarCentavos } from "@/lib/cotacao/dinheiro";
@@ -85,12 +85,12 @@ export default async function PropostaPage({ params }: PageProps<"/p/[token]">) 
       <article className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(16,60,58,0.25)] print:max-w-none print:rounded-none print:shadow-none">
         {/* Cabeçalho */}
         <header className="relative overflow-hidden bg-marca-escura px-6 py-7 text-white sm:px-10 sm:py-9">
-          <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute -top-10 -right-10 size-56 opacity-10">
-            <path d="M40 180V100a60 60 0 0 1 120 0v80" fill="none" stroke="var(--ambar)" strokeWidth="22" strokeLinecap="round" />
+          <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute -top-16 -right-16 size-72 opacity-[0.12]">
+            <path d={ARCO_G} fill="none" stroke="var(--ambar)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-center gap-3">
-              <LogoMarca className="size-11" />
+              <LogoMarca className="size-11" contorno />
               <div className="leading-tight">
                 <p className="font-heading text-2xl font-semibold">Guarida</p>
                 <p className="text-[11px] uppercase tracking-[0.16em] text-white/60">Proteção Veicular</p>
