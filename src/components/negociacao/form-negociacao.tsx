@@ -5,7 +5,7 @@ import { MagnifyingGlassIcon, Pencil2Icon } from "@radix-ui/react-icons";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import toast from "react-hot-toast";
 
 import { criarNegociacao, editarNegociacao } from "@/app/actions/negociacoes";
@@ -171,7 +171,7 @@ export function FormNegociacao({
     },
   });
   const erros = form.formState.errors;
-  const tipo = form.watch("veiculo_tipo");
+  const tipo = useWatch({ control: form.control, name: "veiculo_tipo" });
 
   function preencherComFipe(v: ValorFipe) {
     const ano = v.modelYear === 32000 ? new Date().getFullYear() : v.modelYear;

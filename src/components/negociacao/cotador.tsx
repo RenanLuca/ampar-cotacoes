@@ -11,7 +11,7 @@ import {
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { gerarCotacao } from "@/app/actions/negociacoes";
 import { InputDinheiro } from "@/components/app/input-dinheiro";
@@ -277,10 +277,10 @@ export function Cotador({
   });
 
   // Guarda o último resultado com planos: um erro (ex.: adicionais conflitantes) não apaga a tela.
-  const ultimoOk = useRef<ResultadoOk | null>(null);
+  const [ultimoOk, setUltimoOk] = useState<ResultadoOk | null>(null);
   const resultado = consulta.data;
-  if (resultado?.status === "ok") ultimoOk.current = resultado;
-  const ok = resultado?.status === "ok" ? resultado : resultado?.status === "erro" ? ultimoOk.current : null;
+  if (resultado?.status === "ok" && resultado !== ultimoOk) setUltimoOk(resultado);
+  const ok = resultado?.status === "ok" ? resultado : resultado?.status === "erro" ? ultimoOk : null;
   const calculando = consulta.isFetching || entrada !== entradaAtrasada;
 
   const gerar = useAcao(gerarCotacao, {

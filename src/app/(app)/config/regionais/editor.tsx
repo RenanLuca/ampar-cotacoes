@@ -96,7 +96,7 @@ export function EditorRegionais({ regionais }: { regionais: Regional[] }) {
               <Label>Estados</Label>
               <Chips
                 rotulo="Estados da regional"
-                opcoes={UFS.map(([uf, n]) => ({
+                opcoes={UFS.map(([uf]) => ({
                   valor: uf,
                   rotulo: uf,
                   detalhe: donoDaUf[uf] && donoDaUf[uf].id !== atual?.id ? donoDaUf[uf].nome : undefined,

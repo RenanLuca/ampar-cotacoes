@@ -22,3 +22,8 @@ export function tempoAtras(iso: string | null | undefined): string {
 export function hojeSP(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
 }
+
+/** Instante (ISO) de N dias atrás, para filtros de período. */
+export function instanteHaDias(dias: number): string {
+  return new Date(Date.now() - dias * 86_400_000).toISOString();
+}

@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { exigirUsuario } from "@/lib/auth";
 import { formatarCentavos } from "@/lib/cotacao/dinheiro";
 import { somarDias } from "@/lib/cotacao/motor";
-import { formatarData, hojeSP, tempoAtras } from "@/lib/datas";
+import { formatarData, hojeSP, instanteHaDias, tempoAtras } from "@/lib/datas";
 import { formatarNumero, type Etapa } from "@/lib/dominio";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
@@ -91,7 +91,7 @@ export default async function InicioPage({ searchParams }: PageProps<"/">) {
   const { aviso } = await searchParams;
   const supabase = await criarClienteServidor();
   const hoje = hojeSP();
-  const seteDias = new Date(Date.now() - 7 * 86_400_000).toISOString();
+  const seteDias = instanteHaDias(7);
   const inicioMes = `${hoje.slice(0, 8)}01`;
 
   const contar = (q: PromiseLike<{ count: number | null }>) => q.then((r) => r.count ?? 0);
